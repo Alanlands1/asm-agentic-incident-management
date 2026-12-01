@@ -175,6 +175,7 @@ function Run({ run, action, children }: { run: AgentRun; action?: React.ReactNod
   const steps = Array.isArray(o.steps) ? (o.steps as string[]) : [];
   const references = Array.isArray(o.references) ? (o.references as string[]) : [];
   const reason = (o.reason as string | undefined) ?? answer.reason;
+  const chase = answer.chase_email ?? (o.chase_email as string | undefined);  // the model's draft, or the one a rule drafted
   const missing = [...((o.missing as string[] | undefined) ?? []), ...(answer.missing ?? [])];
   const signals = o.signals as Record<string, unknown> | undefined;
   const impact = o.impact as Record<string, { level: string; quote: string | null }> | null | undefined;
@@ -220,10 +221,10 @@ function Run({ run, action, children }: { run: AgentRun; action?: React.ReactNod
           <span>Based on ratings for tickets with the same application and triage rule.</span>
         </p>
       )}
-      {answer.chase_email && (
+      {chase && (
         <details>
           <summary className="cursor-pointer text-xs font-semibold text-primary">Draft reply to the requester</summary>
-          <p className="mt-1 whitespace-pre-wrap break-words rounded-lg border border-border bg-muted px-3 py-2">{answer.chase_email}</p>
+          <p className="mt-1 whitespace-pre-wrap break-words rounded-lg border border-border bg-muted px-3 py-2">{chase}</p>
         </details>
       )}
       {signals && (
@@ -509,6 +510,23 @@ function StepCard({
 }
 
 /** Replies on the ticket, and a box to add one: to the caller (on the Jira issue, only when Send is pressed) or an internal note. */
+/** A section kept minimized under the current step: one row until it is opened. */
+function Fold({ title, children }: { title: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Collapsible open={open} onOpenChange={setOpen}>
+      <CollapsibleTrigger className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-dashed border-border-strong px-4 py-2 text-left hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+        <span className="flex-1 text-[13px] font-semibold">{title}</span>
+        <span className="text-[13px] font-semibold text-primary">{open ? "Hide" : "Show"}</span>
+        <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden="true" />
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <div className="pt-2">{children}</div>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+
 function Updates({ ticket, toJira, whyNotJira, onSent }: { ticket: PipelineTicket; toJira: boolean; whyNotJira: string; onSent: () => unknown }) {
   const person = usePerson();
   const [mode, setMode] = useState<"caller" | "internal">(toJira ? "caller" : "internal");
@@ -1156,7 +1174,9 @@ function Ticket() {
   const triage = ticket?.agent_runs.findLast((r) => r.agent === "triage");
   const dq = ticket?.agent_runs.findLast((r) => r.agent === "data_quality");
   // The draft reply can go to Jira only while the ticket still waits for the reporter, and only from the latest check.
-  const draft = ticket?.pipeline_status === "awaiting_info" ? (dq?.output.answer as { chase_email?: string | null } | undefined)?.chase_email : null;
+  const draft = ticket?.pipeline_status === "awaiting_info"
+    ? ((dq?.output.answer as { chase_email?: string | null } | undefined)?.chase_email ?? (dq?.output.chase_email as string | undefined))
+    : null;
   const recommended = typeof triage?.output.priority === "number" ? triage.output.priority : null;
   const decided = ticket?.decided?.final_priority ? ticket.decided : null;
   // A result's rating: this person's latest, else the latest anyone gave.
@@ -1755,6 +1775,30 @@ function Ticket() {
                 </div>
               </section>
 
+              {/* Kept minimized under the current step: context for the agents, and updates to and from the requester. */}
+              {!closed && (
+                <Fold title="Add context for the agents">
+                  <Card className="gap-0 py-0">
+                    {/* Remounts when the stored note changes, so the box shows it as kept (personal details masked). */}
+                    <Note key={ticket.guidance ?? ""} ticketId={ticket.id} text={ticket.guidance ?? ""} busy={busy} rerun={rerun} inputChanged={rerunAgent !== null && inputChanged(rerunAgent)} onSaved={load} />
+                  </Card>
+                </Fold>
+              )}
+              <Fold title={`Updates (${ticket.comments.length})`}>
+                <Updates
+                  ticket={ticket}
+                  toJira={jira && writeBack && !closed}
+                  whyNotJira={
+                    !jira
+                      ? "This ticket did not originate in Jira, so replies to the requester can't be sent from here."
+                      : closed
+                        ? `The ticket is closed in ${source}.`
+                        : "Jira write-back is disabled for this console."
+                  }
+                  onSent={load}
+                />
+              </Fold>
+
               {freshShown && (
                 <section
                   key={`fresh-${freshShown}`}
@@ -1791,25 +1835,6 @@ function Ticket() {
                 </Collapsible>
               )}
 
-              {!closed && (
-                <Card className="gap-0 py-0">
-                  {/* Remounts when the stored note changes, so the box shows it as kept (personal details masked). */}
-                  <Note key={ticket.guidance ?? ""} ticketId={ticket.id} text={ticket.guidance ?? ""} busy={busy} rerun={rerun} inputChanged={rerunAgent !== null && inputChanged(rerunAgent)} onSaved={load} />
-                </Card>
-              )}
-
-              <Updates
-                ticket={ticket}
-                toJira={jira && writeBack && !closed}
-                whyNotJira={
-                  !jira
-                    ? "This ticket did not originate in Jira, so replies to the requester can't be sent from here."
-                    : closed
-                      ? `The ticket is closed in ${source}.`
-                      : "Jira write-back is disabled for this console."
-                }
-                onSent={load}
-              />
             </div>
 
             <div className="flex flex-col gap-4">

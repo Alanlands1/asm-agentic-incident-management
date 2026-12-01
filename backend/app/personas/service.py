@@ -75,6 +75,7 @@ def board(db: Session, person: str | None = None, at: datetime | None = None) ->
         priority, source, run = working.get(t.id, (None, None, None))
         asked = next((r for r in reversed(t.agent_runs) if r.agent == DATA_QUALITY and r.output.get("stage") == "model"), None)
         answer = (asked.output.get("answer") or {}) if asked else {}
+        ruled = next((r for r in reversed(t.agent_runs) if r.agent == DATA_QUALITY), None)  # a rule drafts a reply too
         status = urgent.get(t.id)
         row = {
             "id": t.id, "summary": t.summary, "application": _application(t), "priority": priority,
@@ -84,7 +85,8 @@ def board(db: Session, person: str | None = None, at: datetime | None = None) ->
             "team": t.assignment_group, "stage": t.pipeline_status, "opened_at": t.opened_at,
             "url": f"{site}/browse/{t.id}" if site and t.source == "JIRA" else None,
             "triage_reason": run.output.get("reason") if run else None, "reported_priority": t.reported_priority,
-            "missing": answer.get("missing", []), "has_draft": bool(answer.get("chase_email")),
+            "missing": answer.get("missing", []),
+            "has_draft": bool(answer.get("chase_email") or (ruled and ruled.output.get("chase_email"))),
             "due_at": _utc(status.due_at) if status else None, "runbook": _runbook(run.output) if run else None,
             **_progress(db, t, steps, rated),
         }

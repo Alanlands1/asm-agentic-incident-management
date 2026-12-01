@@ -36,6 +36,13 @@ class RunResult:
     by_verdict: Counter = field(default_factory=Counter)
 
 
+def chase_email(missing: list[str]) -> str:
+    """The reply drafted for the reporter when a rule stops a ticket: the same shape as the model's chase email."""
+    asks = "\n".join(f"{n}. {item[:1].upper()}{item[1:]}." for n, item in enumerate(missing, 1))
+    return ("Hello,\n\nThank you for raising a ticket. To help us look into this, could you please tell us:\n\n"
+            f"{asks}\n\nOnce we have these details we can start investigating.\n\nKind regards,\nApplication Support")
+
+
 def reporter_text(ticket: Ticket) -> str:
     """The original description, every reply from the reporter and the support engineer's note, so a re-check sees the
     full story."""
@@ -87,7 +94,7 @@ def check_ticket(db: Session, ticket: Ticket) -> AgentRun:
         verdict=outcome.verdict,
         input_hash=input_hash,
         output={"stage": "rules", "rule": outcome.rule, "reason": outcome.reason, "signals": asdict(outcome.signals),
-                **({"missing": ASK_FOR} if outcome.verdict == Verdict.NEEDS_INFO else {})},
+                **({"missing": ASK_FOR, "chase_email": chase_email(ASK_FOR)} if outcome.verdict == Verdict.NEEDS_INFO else {})},
     )
     db.add(final)
 

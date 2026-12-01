@@ -62,6 +62,8 @@ async def test_run_sets_statuses_and_is_idempotent(client):
     assert first["evaluated"] == 35 and first["skipped"] == 0
 
     assert await _status(client, "MBX-00012") == "awaiting_info"
+    stopped = (await client.get("/api/v1/tickets/MBX-00012")).json()["agent_runs"][-1]["output"]
+    assert stopped["stage"] == "rules" and "1. What is not working." in stopped["chase_email"]  # a rule drafts the reply too
     assert await _status(client, "MBX-00006") == "pending"  # uncertain: left for the model
 
     again = (await client.post("/api/v1/data-quality/run")).json()
