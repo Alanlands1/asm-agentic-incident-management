@@ -1,5 +1,6 @@
 # Evaluation only (evaluation/ragas_report.py). Not needed to run the app.
 -r requirements.txt
+-r requirements-embedding.txt  # answer relevancy compares texts with a local embeddings model
 # Pinned: the metric API changes between minor releases. The judges call Anthropic through the SDK
 # (llm_factory), so no langchain-anthropic is needed.
 ragas==0.4.3

@@ -1,0 +1,264 @@
+{
+  "agent_model": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "model_errors": 0,
+  "summary": {
+    "faithfulness": {
+      "mean": 0.9623376623376624,
+      "n": 10
+    },
+    "answer_relevancy": {
+      "mean": 0.5280338341984321,
+      "n": 10
+    },
+    "context_precision": {
+      "mean": 0.9999999999,
+      "n": 10
+    },
+    "context_recall": {
+      "mean": 1.0,
+      "n": 10
+    },
+    "kb_hit": {
+      "mean": 1.0,
+      "n": 10
+    }
+  },
+  "samples": [
+    {
+      "id": "AMS-1187",
+      "user_input": "Application: PayrollPro\nSummary: Overtime hours not calculated for July 2026\nDescription:\nSeveral employees in Warehouse - Pune report overtime is lower than approved timesheet hours for July 2026. TimeTrack shows approved hours; PayrollPro does not.",
+      "response": "The `TT_SYNC` integration job that pulls approved timesheets from TimeTrack ran before the manager approval cut-off, or failed silently.\nCompare hours in TimeTrack vs PayrollPro for the employee and period.\nCheck `TT_SYNC` job history in Control-M.\nRun `TT_SYNC` manually for the period, then recalculate the employee (<PERSON_1> → Employee → Recalculate).\nIf payroll is already locked, raise an off-cycle adjustment for the next run.",
+      "retrieved_contexts": [
+        "### KB-PAY-005 — Overtime / allowance calculated incorrectly\n\n**Symptoms**\n- Employee reports overtime missing or lower than approved timesheet hours.\n- Payroll shows overtime hours = 0 while TimeTrack shows approved hours.\n\n**Root cause**\nThe `TT_SYNC` integration job that pulls approved timesheets from TimeTrack ran before the manager approval cut-off, or failed silently.\n\n**Resolution steps**\n1. Compare hours in TimeTrack vs PayrollPro for the employee and period.\n2. Check `TT_SYNC` job history in Control-M.\n3. Run `TT_SYNC` manually for the period, then recalculate the employee (*Admin → Employee → Recalculate*).\n4. If payroll is already locked, raise an off-cycle adjustment for the next run.\n\n**Escalation:** P3 for individuals; P2 if a whole department is affected during payroll window.",
+        "### KB-PAY-002 — Monthly payroll batch PAY_CALC_MONTHLY fails\n\n**Symptoms**\n- Control-M shows job `PAY_CALC_MONTHLY` in status *Ended Not OK*.\n- Job log contains `ORA-01555: snapshot too old: rollback segment number ... too small`.\n- Payroll admins cannot lock the payroll period.\n\n**Root cause**\nThe calculation runs as a single long transaction; on large months (bonus/arrears) it exceeds Oracle undo retention.\n\n**Resolution steps**\n1. Do **not** re-run the job blindly — check the last successfully committed chunk in table `PAY_RUN_LOG`.\n2. Re-run with chunking: set job parameter `CHUNK_SIZE=500` and `RESUME_FROM=<last chunk id>`.\n3. Raise a DBA request to increase `UNDO_RETENTION` to 10800 for the payroll window.\n4. After success, run `PAY_RECON_CHECK` and share the variance report with the payroll admin.\n\n**Escalation:** P1 during payroll window. Inform the Head of Payroll immediately; DBA on-call if ORA errors persist.",
+        "### KB-PAY-006 — Employee missing from the monthly payroll run\n\n**Symptoms**\n- An employee has no payslip after `PAY_CALC_MONTHLY` finished.\n- The employee is active in EmployeePortal but not in the payroll population report.\n\n**Root cause**\nThe employee's payroll record was not created: missing bank details or tax id stopped the employee master load, or the joining date is after the payroll cut-off.\n\n**Resolution steps**\n1. Check the employee in payroll-web → *Population report* for the month and the load error log.\n2. Ask HR to add the missing bank details or tax id.\n3. Run an off-cycle calculation for the employee: Control-M job `PAY_CALC_OFFCYCLE` with the employee id.\n4. Generate the payslip (`PAY_PDF_GEN`) and add the payment to the next bank file or a manual transfer.\n\n**Escalation:** P2 inside the payroll window (salary date at risk), otherwise P3. Head of Payroll approves off-cycle payments.",
+        "### KB-PAY-003 — Tax declaration cannot be saved\n\n**Symptoms**\n- Employee clicks *Save* on the tax declaration form and receives `TAXDEC-VAL-02: upload failed` or \"Session expired\".\n- Typically happens when attaching proof documents (rent receipts, insurance).\n\n**Root cause**\nAttachments larger than **5 MB** or in unsupported formats (HEIC, ZIP) are rejected; the generic error is shown as session expiry.\n\n**Resolution steps**\n1. Ask the user for file size and format.\n2. Advise compressing the file to under 5 MB and using PDF/JPG/PNG.\n3. Ask the user to clear browser cache and re-login via EmployeePortal SSO.\n4. If the declaration deadline is within 48 hours, payroll admin can upload on behalf of the employee (*Admin → Tax → Upload proof*).\n\n**Escalation:** Not normally required. P4 unless the declaration deadline is today."
+      ],
+      "reference": "### KB-PAY-005 — Overtime / allowance calculated incorrectly\n\n**Symptoms**\n- Employee reports overtime missing or lower than approved timesheet hours.\n- Payroll shows overtime hours = 0 while TimeTrack shows approved hours.\n\n**Root cause**\nThe `TT_SYNC` integration job that pulls approved timesheets from TimeTrack ran before the manager approval cut-off, or failed silently.\n\n**Resolution steps**\n1. Compare hours in TimeTrack vs PayrollPro for the employee and period.\n2. Check `TT_SYNC` job history in Control-M.\n3. Run `TT_SYNC` manually for the period, then recalculate the employee (*Admin → Employee → Recalculate*).\n4. If payroll is already locked, raise an off-cycle adjustment for the next run.\n\n**Escalation:** P3 for individuals; P2 if a whole department is affected during payroll window.",
+      "expected_kb": "KB-PAY-005",
+      "references": [
+        "KB-PAY-005"
+      ],
+      "verdict": "resolved",
+      "kb_hit": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6070269447049982,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "AMS-1188",
+      "user_input": "Application: PayrollPro\nSummary: Salary file not received by bank\nDescription:\nThe bank relationship manager says they have not received the salary transfer file for August 2026. bank-connector log: 'SFTP auth failed: publickey denied'. Salary must be credited by the last working day.",
+      "response": "The SSH key used for the bank SFTP gateway expires every 12 months and was not rotated.\nConfirm the error in `bank-connector` logs.\n<PERSON_1> a new key pair via the secrets vault (`vault write payroll/bank-sftp rotate=true`).\nShare the new public key with the bank's integration desk (contact in vault metadata) — requires change approval (emergency CAB if on payday).\nRe-send the file: `payroll-admin bank-file resend --period <YYYY-MM>` (here period 2026-08).\nGet written confirmation of receipt from the bank.",
+      "retrieved_contexts": [
+        "### KB-PAY-004 — Salary bank transfer file not delivered to bank\n\n**Symptoms**\n- Job `PAY_BANK_FILE` completes but bank-connector logs show `SFTP auth failed: publickey denied`.\n- Bank relationship manager reports file not received.\n- Employees report salary not credited on payday.\n\n**Root cause**\nThe SSH key used for the bank SFTP gateway expires every 12 months and was not rotated.\n\n**Resolution steps**\n1. Confirm the error in `bank-connector` logs.\n2. Generate a new key pair via the secrets vault (`vault write payroll/bank-sftp rotate=true`).\n3. Share the new public key with the bank's integration desk (contact in vault metadata) — requires change approval (emergency CAB if on payday).\n4. Re-send the file: `payroll-admin bank-file resend --period <YYYY-MM>`.\n5. Get written confirmation of receipt from the bank.\n\n**Escalation:** Always **P1** if salary date is today or tomorrow. Notify Head of Payroll and Treasury.",
+        "### KB-PAY-006 — Employee missing from the monthly payroll run\n\n**Symptoms**\n- An employee has no payslip after `PAY_CALC_MONTHLY` finished.\n- The employee is active in EmployeePortal but not in the payroll population report.\n\n**Root cause**\nThe employee's payroll record was not created: missing bank details or tax id stopped the employee master load, or the joining date is after the payroll cut-off.\n\n**Resolution steps**\n1. Check the employee in payroll-web → *Population report* for the month and the load error log.\n2. Ask HR to add the missing bank details or tax id.\n3. Run an off-cycle calculation for the employee: Control-M job `PAY_CALC_OFFCYCLE` with the employee id.\n4. Generate the payslip (`PAY_PDF_GEN`) and add the payment to the next bank file or a manual transfer.\n\n**Escalation:** P2 inside the payroll window (salary date at risk), otherwise P3. Head of Payroll approves off-cycle payments.",
+        "### KB-PAY-003 — Tax declaration cannot be saved\n\n**Symptoms**\n- Employee clicks *Save* on the tax declaration form and receives `TAXDEC-VAL-02: upload failed` or \"Session expired\".\n- Typically happens when attaching proof documents (rent receipts, insurance).\n\n**Root cause**\nAttachments larger than **5 MB** or in unsupported formats (HEIC, ZIP) are rejected; the generic error is shown as session expiry.\n\n**Resolution steps**\n1. Ask the user for file size and format.\n2. Advise compressing the file to under 5 MB and using PDF/JPG/PNG.\n3. Ask the user to clear browser cache and re-login via EmployeePortal SSO.\n4. If the declaration deadline is within 48 hours, payroll admin can upload on behalf of the employee (*Admin → Tax → Upload proof*).\n\n**Escalation:** Not normally required. P4 unless the declaration deadline is today."
+      ],
+      "reference": "### KB-PAY-004 — Salary bank transfer file not delivered to bank\n\n**Symptoms**\n- Job `PAY_BANK_FILE` completes but bank-connector logs show `SFTP auth failed: publickey denied`.\n- Bank relationship manager reports file not received.\n- Employees report salary not credited on payday.\n\n**Root cause**\nThe SSH key used for the bank SFTP gateway expires every 12 months and was not rotated.\n\n**Resolution steps**\n1. Confirm the error in `bank-connector` logs.\n2. Generate a new key pair via the secrets vault (`vault write payroll/bank-sftp rotate=true`).\n3. Share the new public key with the bank's integration desk (contact in vault metadata) — requires change approval (emergency CAB if on payday).\n4. Re-send the file: `payroll-admin bank-file resend --period <YYYY-MM>`.\n5. Get written confirmation of receipt from the bank.\n\n**Escalation:** Always **P1** if salary date is today or tomorrow. Notify Head of Payroll and Treasury.",
+      "expected_kb": "KB-PAY-004",
+      "references": [
+        "KB-PAY-004"
+      ],
+      "verdict": "resolved",
+      "kb_hit": true,
+      "scores": {
+        "faithfulness": 0.9090909090909091,
+        "answer_relevancy": 0.7071867431903868,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "AMS-1189",
+      "user_input": "Application: PayrollPro\nSummary: PAY_BANK_FILE - SFTP auth failed\nDescription:\nPAY_BANK_FILE completed but the file was not delivered. bank-connector shows SFTP auth failed. Employees will not get salary on time.",
+      "response": "The SSH key used for the bank SFTP gateway expires every 12 months and was not rotated.\nConfirm the error in `bank-connector` logs.\n<PERSON_1> a new key pair via the secrets vault (`vault write payroll/bank-sftp rotate=true`).\nShare the new public key with the bank's integration desk (contact in vault metadata) — requires change approval (emergency CAB if on payday).\nRe-send the file: `payroll-admin bank-file resend --period <YYYY-MM>`.\nGet written confirmation of receipt from the bank.",
+      "retrieved_contexts": [
+        "### KB-PAY-004 — Salary bank transfer file not delivered to bank\n\n**Symptoms**\n- Job `PAY_BANK_FILE` completes but bank-connector logs show `SFTP auth failed: publickey denied`.\n- Bank relationship manager reports file not received.\n- Employees report salary not credited on payday.\n\n**Root cause**\nThe SSH key used for the bank SFTP gateway expires every 12 months and was not rotated.\n\n**Resolution steps**\n1. Confirm the error in `bank-connector` logs.\n2. Generate a new key pair via the secrets vault (`vault write payroll/bank-sftp rotate=true`).\n3. Share the new public key with the bank's integration desk (contact in vault metadata) — requires change approval (emergency CAB if on payday).\n4. Re-send the file: `payroll-admin bank-file resend --period <YYYY-MM>`.\n5. Get written confirmation of receipt from the bank.\n\n**Escalation:** Always **P1** if salary date is today or tomorrow. Notify Head of Payroll and Treasury.",
+        "### KB-PAY-006 — Employee missing from the monthly payroll run\n\n**Symptoms**\n- An employee has no payslip after `PAY_CALC_MONTHLY` finished.\n- The employee is active in EmployeePortal but not in the payroll population report.\n\n**Root cause**\nThe employee's payroll record was not created: missing bank details or tax id stopped the employee master load, or the joining date is after the payroll cut-off.\n\n**Resolution steps**\n1. Check the employee in payroll-web → *Population report* for the month and the load error log.\n2. Ask HR to add the missing bank details or tax id.\n3. Run an off-cycle calculation for the employee: Control-M job `PAY_CALC_OFFCYCLE` with the employee id.\n4. Generate the payslip (`PAY_PDF_GEN`) and add the payment to the next bank file or a manual transfer.\n\n**Escalation:** P2 inside the payroll window (salary date at risk), otherwise P3. Head of Payroll approves off-cycle payments.",
+        "### KB-PAY-003 — Tax declaration cannot be saved\n\n**Symptoms**\n- Employee clicks *Save* on the tax declaration form and receives `TAXDEC-VAL-02: upload failed` or \"Session expired\".\n- Typically happens when attaching proof documents (rent receipts, insurance).\n\n**Root cause**\nAttachments larger than **5 MB** or in unsupported formats (HEIC, ZIP) are rejected; the generic error is shown as session expiry.\n\n**Resolution steps**\n1. Ask the user for file size and format.\n2. Advise compressing the file to under 5 MB and using PDF/JPG/PNG.\n3. Ask the user to clear browser cache and re-login via EmployeePortal SSO.\n4. If the declaration deadline is within 48 hours, payroll admin can upload on behalf of the employee (*Admin → Tax → Upload proof*).\n\n**Escalation:** Not normally required. P4 unless the declaration deadline is today."
+      ],
+      "reference": "### KB-PAY-004 — Salary bank transfer file not delivered to bank\n\n**Symptoms**\n- Job `PAY_BANK_FILE` completes but bank-connector logs show `SFTP auth failed: publickey denied`.\n- Bank relationship manager reports file not received.\n- Employees report salary not credited on payday.\n\n**Root cause**\nThe SSH key used for the bank SFTP gateway expires every 12 months and was not rotated.\n\n**Resolution steps**\n1. Confirm the error in `bank-connector` logs.\n2. Generate a new key pair via the secrets vault (`vault write payroll/bank-sftp rotate=true`).\n3. Share the new public key with the bank's integration desk (contact in vault metadata) — requires change approval (emergency CAB if on payday).\n4. Re-send the file: `payroll-admin bank-file resend --period <YYYY-MM>`.\n5. Get written confirmation of receipt from the bank.\n\n**Escalation:** Always **P1** if salary date is today or tomorrow. Notify Head of Payroll and Treasury.",
+      "expected_kb": "KB-PAY-004",
+      "references": [
+        "KB-PAY-004"
+      ],
+      "verdict": "resolved",
+      "kb_hit": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7363251684551172,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "AMS-1190",
+      "user_input": "Application: InsightBI\nSummary: InsightBI: Couldn't load data\nDescription:\nInsightBI dashboards not loading - credentials expired message.",
+      "response": "The service account password for the Snowflake gateway connection was rotated (90-day policy) and the gateway was not updated.\nReporting admin portal → Gateways → Snowflake-PROD → Data sources.\nUpdate credentials with the new service account password from vault `bi/snowflake-svc`.\n<PERSON_1> now on affected datasets.",
+      "retrieved_contexts": [
+        "### KB-BI-001 — Dashboard error \"Data source credentials expired\"\n\n**Symptoms**\n- Dashboard tiles show \"Couldn't load data — data source credentials expired\".\n\n**Root cause**\nThe service account password for the Snowflake gateway connection was rotated (90-day policy) and the gateway was not updated.\n\n**Resolution steps**\n1. Reporting admin portal → *Gateways → Snowflake-PROD → Data sources*.\n2. Update credentials with the new service account password from vault `bi/snowflake-svc`.\n3. Trigger *Refresh now* on affected datasets.\n\n**Escalation:** None. P3 (all dashboards on that gateway affected).",
+        "### KB-BI-004 — Report numbers differ from the source system\n\n**Symptoms**\n- User says revenue/orders in the dashboard do not match OrderHub or BillingEngine.\n\n**Root cause**\nUsually not a defect: InsightBI uses UTC day boundaries and loads data nightly (cut-off 02:00 UTC); source systems show local time and real-time data.\n\n**Resolution steps**\n1. Ask for the exact report, filter and source-system figure.\n2. Compare using the same UTC date range.\n3. If it still differs after aligning cut-off, raise to Data Engineering with both figures.\n4. Otherwise explain the cut-off and close as *Working as designed*.\n\n**Escalation:** None. P4.",
+        "### KB-BI-006 — Dashboard totals doubled after a data model change\n\n**Symptoms**\n- Revenue or order totals on a dashboard are about twice the expected value.\n- Started after a dataset or data model was published.\n\n**Root cause**\nA new relationship or join in the model made rows repeat (one-to-many joined as one-to-one), so measures count every row twice.\n\n**Resolution steps**\n1. Compare the dashboard total with the source system for one day (KB-BI-004 for small differences).\n2. Open the dataset's version history and find the change published before the problem started.\n3. Roll back to the previous version, or fix the relationship to the right cardinality and republish.\n4. Refresh the dataset and confirm the totals match the source.\n\n**Escalation:** P2 if a board or statutory report is due; otherwise P3. Data Engineering for model changes.",
+        "### KB-BI-002 — Daily sales report not refreshed\n\n**Symptoms**\n- Daily sales report shows yesterday's (or older) date.\n- Airflow DAG `daily_sales_load` failed at task `extract_orderhub`.\n\n**Root cause**\nUpstream extract failure — OrderHub read replica unavailable or schema change.\n\n**Resolution steps**\n1. Airflow UI → `daily_sales_load` → check the failed task log.\n2. If a connection error, confirm the OrderHub replica is up and clear the task to retry.\n3. If a schema change, raise to the Data Engineering team.\n4. After the DAG succeeds, refresh the dataset and confirm the report date.\n\n**Escalation:** P3. Data Engineering for schema issues."
+      ],
+      "reference": "### KB-BI-001 — Dashboard error \"Data source credentials expired\"\n\n**Symptoms**\n- Dashboard tiles show \"Couldn't load data — data source credentials expired\".\n\n**Root cause**\nThe service account password for the Snowflake gateway connection was rotated (90-day policy) and the gateway was not updated.\n\n**Resolution steps**\n1. Reporting admin portal → *Gateways → Snowflake-PROD → Data sources*.\n2. Update credentials with the new service account password from vault `bi/snowflake-svc`.\n3. Trigger *Refresh now* on affected datasets.\n\n**Escalation:** None. P3 (all dashboards on that gateway affected).",
+      "expected_kb": "KB-BI-001",
+      "references": [
+        "KB-BI-001"
+      ],
+      "verdict": "resolved",
+      "kb_hit": true,
+      "scores": {
+        "faithfulness": 0.8571428571428571,
+        "answer_relevancy": 0.2953749757343857,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "AMS-1191",
+      "user_input": "Application: SalesConnect CRM\nSummary: Cannot edit accounts after team transfer\nDescription:\nNew joiner in my team cannot edit opportunities in SalesConnect - error Insufficient privileges.",
+      "response": "Permission set `Sales_User_Edit` not assigned after role change.\nConfirm the user's new role with their manager (approval required — attach to ticket).\n<PERSON_1> console → <PERSON_2> → <user> → Permission set assignments → Add `Sales_User_Edit`.\nAsk the user to log out and back in.",
+      "retrieved_contexts": [
+        "### KB-CRM-004 — \"Insufficient privileges\" when editing an opportunity\n\n**Symptoms**\n- User can view but not edit opportunities/accounts; error \"Insufficient privileges\".\n- Typically after a role change, transfer, or new joiner setup.\n\n**Root cause**\nPermission set `Sales_User_Edit` not assigned after role change.\n\n**Resolution steps**\n1. Confirm the user's new role with their manager (approval required — attach to ticket).\n2. Admin console → *Users → <user> → Permission set assignments → Add `Sales_User_Edit`*.\n3. Ask the user to log out and back in.\n\n**Escalation:** None. P3 (P2 at quarter-end).",
+        "### KB-CRM-005 — Support emails not creating cases (email-to-case)\n\n**Symptoms**\n- Customers email support@ but no case appears in CRM.\n- Support team notices case volume dropped to zero.\n\n**Root cause**\nThe forwarding rule on the support mailbox was disabled (mailbox migration / policy change), so emails never reach the CRM routing address.\n\n**Resolution steps**\n1. Check the shared mailbox forwarding rule to the CRM email-to-case routing address.\n2. Re-enable the rule (Exchange admin) — requires Messaging team.\n3. Forward the emails received during the outage window to the routing address to create cases.\n4. Confirm new cases appear with correct origin = Email.\n\n**Escalation:** P2 (customer cases being missed). Messaging team for mailbox rules.",
+        "### KB-CRM-001 — User account locked / cannot log in\n\n**Symptoms**\n- Login page shows \"Your account has been locked. Contact your administrator.\"\n- Usually after 5 failed login attempts or after a password reset in another system.\n\n**Root cause**\nPlatform lockout policy (5 attempts, 30-minute lock).\n\n**Resolution steps**\n1. Verify the user's identity (employee ID + manager name).\n2. Admin console → *Users → <user> → Unlock*.\n3. If the user forgot the password, click *Reset password* — reset link is sent to the corporate email.\n4. Ask the user to log in via the SSO tile on EmployeePortal going forward.\n\n**Escalation:** None. P4 (single user). P3 if user is on a customer call/deadline."
+      ],
+      "reference": "### KB-CRM-004 — \"Insufficient privileges\" when editing an opportunity\n\n**Symptoms**\n- User can view but not edit opportunities/accounts; error \"Insufficient privileges\".\n- Typically after a role change, transfer, or new joiner setup.\n\n**Root cause**\nPermission set `Sales_User_Edit` not assigned after role change.\n\n**Resolution steps**\n1. Confirm the user's new role with their manager (approval required — attach to ticket).\n2. Admin console → *Users → <user> → Permission set assignments → Add `Sales_User_Edit`*.\n3. Ask the user to log out and back in.\n\n**Escalation:** None. P3 (P2 at quarter-end).",
+      "expected_kb": "KB-CRM-004",
+      "references": [
+        "KB-CRM-004"
+      ],
+      "verdict": "resolved",
+      "kb_hit": true,
+      "scores": {
+        "faithfulness": 0.8571428571428571,
+        "answer_relevancy": 0.5599662402413248,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "AMS-1192",
+      "user_input": "Application: EmployeePortal\nSummary: Leave request pending for a week\nDescription:\nMy leave request for next month has been 'Pending approval' for 8 days. My manager says there is nothing in their approval list. I changed teams in September.",
+      "response": "The workflow is assigned to the old approver; it is orphaned after the reporting line changes.\nPortal Admin → Workflows → Search by request ID.\nCheck the current approver; if inactive or incorrect, click Reassign and select the new manager.\nNotify the new manager to approve.\nIf the leave date has passed, HR can approve retroactively.",
+      "retrieved_contexts": [
+        "### KB-EMP-003 — Leave request stuck in \"Pending Approval\"\n\n**Symptoms**\n- Leave request shows \"Pending approval\" for days; manager says they have nothing to approve.\n- Usually after the manager left the company or the employee changed team.\n\n**Root cause**\nThe workflow is assigned to the old approver; it is orphaned after the reporting line changes.\n\n**Resolution steps**\n1. Portal Admin → *Workflows → Search by request ID*.\n2. Check the current approver; if inactive or incorrect, click *Reassign* and select the new manager.\n3. Notify the new manager to approve.\n4. If the leave date has passed, HR can approve retroactively.\n\n**Escalation:** None. P4.",
+        "### KB-EMP-008 — Users cannot open PayrollPro or other apps from the portal tiles\n\n**Symptoms**\n- Clicking an application tile in the portal shows \"Access denied\" or loops back to the portal.\n- Sign-in to the portal itself works.\n\n**Root cause**\nThe user is not in the Azure AD group assigned to the enterprise application, often after a role or department change.\n\n**Resolution steps**\n1. Check the user's groups in Azure AD against the app's assignment groups.\n2. Add the user to the right group after their manager approves the access request.\n3. Ask the user to sign out and in again so the new group claim reaches the app.\n\n**Escalation:** P3; single-user issue for the Service Desk (L1).",
+        "### KB-EMP-004 — Portal is slow / search times out\n\n**Symptoms**\n- Pages take > 10 seconds to load; search shows \"Request timed out\".\n- Happens mostly on Monday mornings.\n\n**Root cause**\nWeekly Elasticsearch index rebuild overruns into business hours.\n\n**Resolution steps**\n1. Check the index job status in Portal Admin → *Search → Index status*.\n2. If a rebuild is running, let it finish (approx. 30 minutes) or pause it and reschedule to the weekend.\n3. Clear the portal cache: Portal Admin → *Maintenance → Flush cache*.\n4. Monitor the response time dashboard.\n\n**Escalation:** P3. P2 if the portal is completely unavailable.",
+        "### KB-EMP-007 — New joiner cannot sign in (account not provisioned)\n\n**Symptoms**\n- A new employee gets \"User not found\" at the portal login on their first day.\n- The employee exists in HR but not in Azure AD.\n\n**Root cause**\nThe nightly HR-to-Azure AD provisioning job `HR_AAD_SYNC` skipped the record because a required field (manager or cost centre) was empty, or the start date was set in the future.\n\n**Resolution steps**\n1. Look up the employee in the `HR_AAD_SYNC` error report for last night's run.\n2. Ask HR to complete the missing field or correct the start date.\n3. Run the sync for one user: Identity admin console → *Provisioning → Provision on demand*.\n4. Confirm the user can sign in and has the default app access group.\n\n**Escalation:** P3; P2 when several joiners on the same start date are affected. Identity team for provisioning faults."
+      ],
+      "reference": "### KB-EMP-003 — Leave request stuck in \"Pending Approval\"\n\n**Symptoms**\n- Leave request shows \"Pending approval\" for days; manager says they have nothing to approve.\n- Usually after the manager left the company or the employee changed team.\n\n**Root cause**\nThe workflow is assigned to the old approver; it is orphaned after the reporting line changes.\n\n**Resolution steps**\n1. Portal Admin → *Workflows → Search by request ID*.\n2. Check the current approver; if inactive or incorrect, click *Reassign* and select the new manager.\n3. Notify the new manager to approve.\n4. If the leave date has passed, HR can approve retroactively.\n\n**Escalation:** None. P4.",
+      "expected_kb": "KB-EMP-003",
+      "references": [
+        "KB-EMP-003"
+      ],
+      "verdict": "resolved",
+      "kb_hit": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.48945492170572863,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "AMS-1193",
+      "user_input": "Application: EmployeePortal\nSummary: Whole team cannot log in - login page keeps looping\nDescription:\nNobody in Finance - Controller Office can log in through the portal. Keeps looping back to sign-in page.",
+      "response": "Either the SAML signing certificate expired / was rotated without updating the service provider, or the user's device clock is off by more than 5 minutes.\nCheck how many users are affected (service desk dashboard, monitoring).\nMany users: check the SAML certificate expiry in the IdP admin portal. If expired/rotated, upload the new certificate metadata to the affected service providers (emergency change).\nConfirm login works for at least one affected user per application.",
+      "retrieved_contexts": [
+        "### KB-EMP-001 — SSO login loop / \"SAML response invalid\"\n\n**Symptoms**\n- User is redirected back to the login page repeatedly after entering credentials.\n- Error page: `AADSTS50011` / \"SAML response invalid or signature expired\".\n- Multiple applications fail at the same time.\n\n**Root cause**\nEither the SAML signing certificate expired / was rotated without updating the service provider, or the user's device clock is off by more than 5 minutes.\n\n**Resolution steps**\n1. Check how many users are affected (service desk dashboard, monitoring).\n2. **Many users:** check the SAML certificate expiry in the IdP admin portal. If expired/rotated, upload the new certificate metadata to the affected service providers (emergency change).\n3. **Single user:** ask the user to sync the device clock (Windows: *Settings → Time → Sync now*), clear cookies, and retry in a private window.\n4. Confirm login works for at least one affected user per application.\n\n**Escalation:** P1 for multi-user outage — Identity team on-call. P4 for single user.",
+        "### KB-EMP-006 — Phishing email clicked / account suspected compromised\n\n**Symptoms**\n- Staff report an email linking to a fake portal login page.\n- Some entered their password; sign-ins from unusual places, or MFA prompts they did not start.\n\n**Root cause**\nCredential phishing: a look-alike login page captured passwords (sometimes MFA codes). A security incident, not an application fault.\n\n**Resolution steps**\n1. Inform the Security Operations Centre (SOC) at once; keep the email.\n2. Disable each affected account in Azure AD and revoke all sessions.\n3. Reset the password and re-register MFA after a verified call-back.\n4. Check sign-in logs since the email arrived for data or apps accessed.\n5. Ask the Messaging team to block the sender and purge the email.\n6. Re-enable the accounts when SOC agrees.\n\n**Escalation:** P2 for one account, P1 for several or an admin account. SOC and the Identity team lead; AMS-Workplace restores access.",
+        "### KB-EMP-008 — Users cannot open PayrollPro or other apps from the portal tiles\n\n**Symptoms**\n- Clicking an application tile in the portal shows \"Access denied\" or loops back to the portal.\n- Sign-in to the portal itself works.\n\n**Root cause**\nThe user is not in the Azure AD group assigned to the enterprise application, often after a role or department change.\n\n**Resolution steps**\n1. Check the user's groups in Azure AD against the app's assignment groups.\n2. Add the user to the right group after their manager approves the access request.\n3. Ask the user to sign out and in again so the new group claim reaches the app.\n\n**Escalation:** P3; single-user issue for the Service Desk (L1)."
+      ],
+      "reference": "### KB-EMP-001 — SSO login loop / \"SAML response invalid\"\n\n**Symptoms**\n- User is redirected back to the login page repeatedly after entering credentials.\n- Error page: `AADSTS50011` / \"SAML response invalid or signature expired\".\n- Multiple applications fail at the same time.\n\n**Root cause**\nEither the SAML signing certificate expired / was rotated without updating the service provider, or the user's device clock is off by more than 5 minutes.\n\n**Resolution steps**\n1. Check how many users are affected (service desk dashboard, monitoring).\n2. **Many users:** check the SAML certificate expiry in the IdP admin portal. If expired/rotated, upload the new certificate metadata to the affected service providers (emergency change).\n3. **Single user:** ask the user to sync the device clock (Windows: *Settings → Time → Sync now*), clear cookies, and retry in a private window.\n4. Confirm login works for at least one affected user per application.\n\n**Escalation:** P1 for multi-user outage — Identity team on-call. P4 for single user.",
+      "expected_kb": "KB-EMP-001",
+      "references": [
+        "KB-EMP-001"
+      ],
+      "verdict": "resolved",
+      "kb_hit": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4334590507894605,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "AMS-1194",
+      "user_input": "Application: PayrollPro\nSummary: Payslip for August 2026 is blank\nDescription:\nWhen I download my payslip for August 2026 from PayrollPro self-service the PDF opens blank (0 KB). Tried in Chrome and Edge. My colleagues in Warehouse - Pune have the same problem.",
+      "response": "The payslip-renderer consumer stops acknowledging messages after a memory spike; the `payslip-render` queue backs up.\nCheck queue depth: `payroll-admin queue-stats payslip-render` (healthy < 100).\n<PERSON_1> the renderer: `kubectl rollout restart deploy/payslip-renderer -n payroll`.\nWait for queue depth to drain (approx. 2 min per 1,000 payslips).\nFor employees still in `QUEUED`/`FAILED`, re-trigger generation from Admin UI → Payslips → Regenerate for the affected period.\nAsk one affected employee to download the payslip again to confirm.",
+      "retrieved_contexts": [
+        "### KB-PAY-001 — Payslip PDF is blank or not generated\n\n**Symptoms**\n- Employees see \"Payslip not available\" or download a blank / 0 KB PDF from self-service.\n- Admin UI shows payslip status `QUEUED` for many employees long after `PAY_PDF_GEN` finished.\n- Log message: `PDF-GEN-500: renderer timeout while processing batch`.\n\n**Root cause**\nThe payslip-renderer consumer stops acknowledging messages after a memory spike; the `payslip-render` queue backs up.\n\n**Resolution steps**\n1. Check queue depth: `payroll-admin queue-stats payslip-render` (healthy < 100).\n2. Restart the renderer: `kubectl rollout restart deploy/payslip-renderer -n payroll`.\n3. Wait for queue depth to drain (approx. 2 min per 1,000 payslips).\n4. For employees still in `QUEUED`/`FAILED`, re-trigger generation from Admin UI → *Payslips → Regenerate* for the affected period.\n5. Ask one affected employee to download the payslip again to confirm.\n\n**Escalation:** If the queue does not drain after restart, escalate to the Payroll Dev team (L3).",
+        "### KB-PAY-007 — Payslip shows last month's figures\n\n**Symptoms**\n- Employees open this month's payslip and see last month's amounts.\n- payslip-renderer logs show cache hits for the new period.\n\n**Root cause**\nThe renderer cache was not cleared after the new period was published, so it served the previous PDFs.\n\n**Resolution steps**\n1. Confirm the figures in payroll-web are correct for the new month.\n2. Clear the renderer cache: payroll-web Admin → *Payslips → Clear cache* (or restart payslip-renderer).\n3. Re-run `PAY_PDF_GEN` for the period.\n4. Spot-check five payslips, then tell the Service Desk the issue is fixed.\n\n**Escalation:** P3; P2 on salary day.",
+        "### KB-PAY-006 — Employee missing from the monthly payroll run\n\n**Symptoms**\n- An employee has no payslip after `PAY_CALC_MONTHLY` finished.\n- The employee is active in EmployeePortal but not in the payroll population report.\n\n**Root cause**\nThe employee's payroll record was not created: missing bank details or tax id stopped the employee master load, or the joining date is after the payroll cut-off.\n\n**Resolution steps**\n1. Check the employee in payroll-web → *Population report* for the month and the load error log.\n2. Ask HR to add the missing bank details or tax id.\n3. Run an off-cycle calculation for the employee: Control-M job `PAY_CALC_OFFCYCLE` with the employee id.\n4. Generate the payslip (`PAY_PDF_GEN`) and add the payment to the next bank file or a manual transfer.\n\n**Escalation:** P2 inside the payroll window (salary date at risk), otherwise P3. Head of Payroll approves off-cycle payments."
+      ],
+      "reference": "### KB-PAY-001 — Payslip PDF is blank or not generated\n\n**Symptoms**\n- Employees see \"Payslip not available\" or download a blank / 0 KB PDF from self-service.\n- Admin UI shows payslip status `QUEUED` for many employees long after `PAY_PDF_GEN` finished.\n- Log message: `PDF-GEN-500: renderer timeout while processing batch`.\n\n**Root cause**\nThe payslip-renderer consumer stops acknowledging messages after a memory spike; the `payslip-render` queue backs up.\n\n**Resolution steps**\n1. Check queue depth: `payroll-admin queue-stats payslip-render` (healthy < 100).\n2. Restart the renderer: `kubectl rollout restart deploy/payslip-renderer -n payroll`.\n3. Wait for queue depth to drain (approx. 2 min per 1,000 payslips).\n4. For employees still in `QUEUED`/`FAILED`, re-trigger generation from Admin UI → *Payslips → Regenerate* for the affected period.\n5. Ask one affected employee to download the payslip again to confirm.\n\n**Escalation:** If the queue does not drain after restart, escalate to the Payroll Dev team (L3).",
+      "expected_kb": "KB-PAY-001",
+      "references": [
+        "KB-PAY-001"
+      ],
+      "verdict": "resolved",
+      "kb_hit": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.49053224911064053,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "AMS-1195",
+      "user_input": "Application: StockSense\nSummary: Stock mismatch website vs warehouse\nDescription:\nWebsite shows SKU SKU-KTC-519 in stock (42 units) but StockSense shows 0. We have 350 oversold orders since this morning.",
+      "response": "Nightly reconciliation job `STK_RECON_NIGHTLY` failed (usually a deadlock on the `stock_ledger` table) so stock levels were not published to OrderHub.\nCheck SQL Agent job history for `STK_RECON_NIGHTLY`.\nRe-run the job manually outside picking peak (avoid 06:00–09:00).\nRun the `stock-publish` endpoint to push levels to OrderHub: `POST /api/stock/publish?full=true`.\nSpot-check 5 SKUs reported by customer service.",
+      "retrieved_contexts": [
+        "### KB-STK-002 — Stock mismatch between StockSense and OrderHub\n\n**Symptoms**\n- Website shows item in stock but warehouse has none (or vice versa).\n- Overselling complaints from customer service.\n\n**Root cause**\nNightly reconciliation job `STK_RECON_NIGHTLY` failed (usually a deadlock on the `stock_ledger` table) so stock levels were not published to OrderHub.\n\n**Resolution steps**\n1. Check SQL Agent job history for `STK_RECON_NIGHTLY`.\n2. Re-run the job manually outside picking peak (avoid 06:00–09:00).\n3. Run the `stock-publish` endpoint to push levels to OrderHub: `POST /api/stock/publish?full=true`.\n4. Spot-check 5 SKUs reported by customer service.\n\n**Escalation:** P2 (overselling risk). Inform AMS-Commerce.",
+        "### KB-STK-006 — Pick list not generated for a wave\n\n**Symptoms**\n- Warehouse staff see no pick lists for the morning wave.\n- Orders show `RELEASED` in StockSense but no pick tasks.\n\n**Root cause**\nThe wave release job `STK_WAVE_RELEASE` failed on a SQL Server deadlock or stopped on an order with an unknown bin location.\n\n**Resolution steps**\n1. Check the last `STK_WAVE_RELEASE` run and its error in StockSense Admin → *Jobs*.\n2. If a deadlock: re-run the job. If an unknown bin: fix the item's bin in *Item master* and re-run.\n3. Confirm pick tasks appear on the handheld scanners.\n4. Tell the site manager when the wave is released.\n\n**Escalation:** P1 if a whole site cannot pick; otherwise P2. WMS Dev team for repeated deadlocks.",
+        "### KB-STK-003 — Shipping labels not printing\n\n**Symptoms**\n- Packing station shows \"Label sent to printer\" but nothing prints.\n- Print server queue for the station shows jobs stuck in `Spooling`.\n\n**Root cause**\nPrint spooler hangs on the print server, or the Zebra printer has a paper/ribbon error.\n\n**Resolution steps**\n1. Ask the station user to check the printer for paper/ribbon lights.\n2. On the print server, clear the stuck queue and restart the *Print Spooler* service.\n3. Reprint from StockSense → *Packing → Reprint label*.\n4. If one printer keeps failing, reassign the station to the backup printer.\n\n**Escalation:** P3 per station; P2 if the whole packing area is blocked.",
+        "### KB-STK-007 — Shipping label printed with the wrong address\n\n**Symptoms**\n- Parcels are labelled with an old or partial delivery address.\n- The address in OrderHub is correct.\n\n**Root cause**\nThe customer changed the address after the order was exported to StockSense, and the export does not send address updates for orders already released.\n\n**Resolution steps**\n1. Compare the address in OrderHub and StockSense for the order.\n2. Correct it in StockSense → *Shipments → Edit address* (only before carrier pickup).\n3. Reprint the label and re-book the carrier if it was already booked.\n4. Raise a change for OrderHub order-export to send address updates.\n\n**Escalation:** P3; P2 when many parcels at one site are affected."
+      ],
+      "reference": "### KB-STK-002 — Stock mismatch between StockSense and OrderHub\n\n**Symptoms**\n- Website shows item in stock but warehouse has none (or vice versa).\n- Overselling complaints from customer service.\n\n**Root cause**\nNightly reconciliation job `STK_RECON_NIGHTLY` failed (usually a deadlock on the `stock_ledger` table) so stock levels were not published to OrderHub.\n\n**Resolution steps**\n1. Check SQL Agent job history for `STK_RECON_NIGHTLY`.\n2. Re-run the job manually outside picking peak (avoid 06:00–09:00).\n3. Run the `stock-publish` endpoint to push levels to OrderHub: `POST /api/stock/publish?full=true`.\n4. Spot-check 5 SKUs reported by customer service.\n\n**Escalation:** P2 (overselling risk). Inform AMS-Commerce.",
+      "expected_kb": "KB-STK-002",
+      "references": [
+        "KB-STK-002"
+      ],
+      "verdict": "resolved",
+      "kb_hit": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4325571562312853,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "AMS-1196",
+      "user_input": "Application: BillingEngine\nSummary: Customer did not receive invoice INV-2026-59941\nDescription:\nSahyadri Pharma says they never received invoice INV-2026-59941.",
+      "response": "Customer billing email in the customer master is incorrect or the mailbox no longer exists.\n<PERSON_1> → Invoice → Delivery log.\nConfirm the correct billing email with the account manager.\nUpdate the billing contact in CRM, run `CUST_SYNC`, then click Resend invoice.",
+      "retrieved_contexts": [
+        "### KB-BIL-003 — Invoice email bounced / customer did not receive invoice\n\n**Symptoms**\n- Delivery report shows `550 5.1.1 recipient address rejected`.\n- Customer says invoice never arrived.\n\n**Root cause**\nCustomer billing email in the customer master is incorrect or the mailbox no longer exists.\n\n**Resolution steps**\n1. Check *Billing → Invoice → Delivery log*.\n2. Confirm the correct billing email with the account manager.\n3. Update the billing contact in CRM, run `CUST_SYNC`, then click *Resend invoice*.\n\n**Escalation:** None. P4.",
+        "### KB-BIL-006 — Invoice generated twice for the same order\n\n**Symptoms**\n- A customer receives two invoices with different numbers for one order.\n- Celery logs show the `generate_invoice` task ran twice for the same order id.\n\n**Root cause**\nA Celery worker restarted during the run and the task was retried without the idempotency check on the order id, so a second invoice was created.\n\n**Resolution steps**\n1. Find duplicates: BillingEngine Admin → *Reports → Duplicate invoices* for the run date.\n2. Cancel the later invoice of each pair with a credit note (KB-BIL-004 if credit notes fail).\n3. Make sure only one AR posting per order reached SAP FI; reverse the extra posting with Finance.\n4. Raise a defect for the Billing Dev team to enforce one invoice per order.\n\n**Escalation:** P2 near month-end or above 50 duplicates, otherwise P3. Finance Controller approves reversals.",
+        "### KB-BIL-001 — Monthly invoice run fails / invoices not generated\n\n**Symptoms**\n- Job `INV_MONTHLY_RUN` ends with status `FAILED`; invoices for the period are missing.\n- Celery logs: `TaxServiceTimeout: tax API did not respond in 30s`.\n\n**Root cause**\nThe external tax calculation API throttles requests during month-end peak; the run aborts after repeated timeouts.\n\n**Resolution steps**\n1. Check the tax provider status page.\n2. Re-run in resume mode: `manage.py invoice_run --period <YYYY-MM> --resume --batch-size 200`.\n3. If the tax API is down, enable cached tax rates (`TAX_FALLBACK=cached`) — requires Finance Controller approval.\n4. Reconcile: invoice count = shipped orders count for the period (report *Billing → Run summary*).\n\n**Escalation:** P1 during month-end close. Inform the Finance Controller.",
+        "### KB-BIL-005 — Customer payment not applied to invoice\n\n**Symptoms**\n- Customer has paid but the invoice still shows `OPEN`; dunning reminders sent to the customer.\n- Payment sits in *Unapplied cash*.\n\n**Root cause**\nThe bank remittance reference did not match the invoice number format (e.g. customer used their PO number).\n\n**Resolution steps**\n1. Search *Unapplied cash* by amount and date.\n2. Manually match the payment to the invoice (*Apply payment*).\n3. Pause dunning for the customer for 7 days.\n4. Ask the account manager to remind the customer to quote the invoice number.\n\n**Escalation:** None. P3 (P2 if a key account was sent a dunning letter)."
+      ],
+      "reference": "### KB-BIL-003 — Invoice email bounced / customer did not receive invoice\n\n**Symptoms**\n- Delivery report shows `550 5.1.1 recipient address rejected`.\n- Customer says invoice never arrived.\n\n**Root cause**\nCustomer billing email in the customer master is incorrect or the mailbox no longer exists.\n\n**Resolution steps**\n1. Check *Billing → Invoice → Delivery log*.\n2. Confirm the correct billing email with the account manager.\n3. Update the billing contact in CRM, run `CUST_SYNC`, then click *Resend invoice*.\n\n**Escalation:** None. P4.",
+      "expected_kb": "KB-BIL-003",
+      "references": [
+        "KB-BIL-003"
+      ],
+      "verdict": "resolved",
+      "kb_hit": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5284548918209931,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    }
+  ]
+}

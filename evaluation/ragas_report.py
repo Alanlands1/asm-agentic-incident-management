@@ -8,10 +8,11 @@ model (the key in backend/.env). Nothing is written to the database. Personal da
 The tickets are the closed sample tickets the answer key ties to a knowledge-base article (as in knowledge_report.py).
 The reference answer is the text of that article. Scores:
   faithfulness       the cause and steps are supported by the excerpts the agent read (judge)
+  answer_relevancy   the answer addresses the ticket: the judge writes questions the answer would fit, and a local
+                     embeddings model (RELEVANCY_EMBEDDINGS) compares them to the ticket
   context_precision  the excerpts the agent read are useful for the reference answer (judge)
   context_recall     the reference answer is covered by the excerpts the agent read (judge)
   kb_hit             the expected article is among the references the answer cites (no model)
-Answer relevancy is not scored: RAGAS needs an embeddings model for it, and the repo's embedder is not one.
 The answer key was written by us; an expert should confirm it.
 """
 
@@ -37,7 +38,8 @@ from knowledge_report import real_cases  # noqa: E402  (the same closed tickets 
 
 KB_HEADING = re.compile(r"^### (KB-[A-Z]+-\d+)\b", re.M)
 KB_SECTION_END = re.compile(r"^(?:---$|#{1,2} )", re.M)  # a rule or a section heading above the issue headings
-JUDGED = ("faithfulness", "context_precision", "context_recall")
+JUDGED = ("faithfulness", "answer_relevancy", "context_precision", "context_recall")
+RELEVANCY_EMBEDDINGS = "sentence-transformers/all-MiniLM-L6-v2"  # open model, runs locally (requirements-embedding.txt)
 
 
 def kb_articles(kb_dir: Path) -> dict[str, str]:
@@ -82,17 +84,18 @@ def summarise(samples: list[dict]) -> dict[str, tuple[float | None, int]]:
     """Mean of each score and how many samples it was computed on: (mean or None, n)."""
     out = {}
     for name in JUDGED:
-        values = [s["scores"][name] for s in samples if s["scores"] and s["scores"][name] is not None]
+        values = [s["scores"][name] for s in samples if s["scores"] and s["scores"].get(name) is not None]
         out[name] = (sum(values) / len(values) if values else None, len(values))
     out["kb_hit"] = (hit_rate(samples), len(samples))
     return out
 
 
 def judges(model: str) -> dict:
-    """The three judged RAGAS metrics, each calling the Anthropic model `model` through the Anthropic SDK."""
+    """The four judged RAGAS metrics, each calling the Anthropic model `model` through the Anthropic SDK."""
     from anthropic import AsyncAnthropic  # the metrics are awaited (ascore), which needs the async client
+    from ragas.embeddings import HuggingFaceEmbeddings
     from ragas.llms import llm_factory
-    from ragas.metrics.collections import ContextPrecisionWithReference, ContextRecall, Faithfulness
+    from ragas.metrics.collections import AnswerRelevancy, ContextPrecisionWithReference, ContextRecall, Faithfulness
 
     client = AsyncAnthropic(api_key=settings.ANTHROPIC_API_KEY.get_secret_value() or None)  # None = the SDK's own lookup
     create = client.messages.create
@@ -103,8 +106,9 @@ def judges(model: str) -> dict:
 
     client.messages.create = create_without_sampling
     llm = llm_factory(model, provider="anthropic", client=client)
-    return {"faithfulness": Faithfulness(llm=llm), "context_precision": ContextPrecisionWithReference(llm=llm),
-            "context_recall": ContextRecall(llm=llm)}
+    relevancy = AnswerRelevancy(llm=llm, embeddings=HuggingFaceEmbeddings(model=RELEVANCY_EMBEDDINGS))
+    return {"faithfulness": Faithfulness(llm=llm), "answer_relevancy": relevancy,
+            "context_precision": ContextPrecisionWithReference(llm=llm), "context_recall": ContextRecall(llm=llm)}
 
 
 async def score(judged: dict, sample: dict) -> dict[str, float]:
@@ -112,6 +116,7 @@ async def score(judged: dict, sample: dict) -> dict[str, float]:
     return {
         "faithfulness": (await judged["faithfulness"].ascore(user_input=q, response=sample["response"],
                                                              retrieved_contexts=ctx)).value,
+        "answer_relevancy": (await judged["answer_relevancy"].ascore(user_input=q, response=sample["response"])).value,
         "context_precision": (await judged["context_precision"].ascore(user_input=q, reference=ref,
                                                                        retrieved_contexts=ctx)).value,
         "context_recall": (await judged["context_recall"].ascore(user_input=q, retrieved_contexts=ctx,
