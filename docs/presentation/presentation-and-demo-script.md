@@ -355,13 +355,19 @@ AMS-29 and AMS-27 are the two tickets from slide 2. The room has already seen th
 
 **Say:** Look at this ticket. "Insurance payment failed. Please fix asap." Which deal? Which customer? Nobody can work on that.
 
-**Show:** The Data Quality step: flagged, with the reason and what is missing.
+**Show:** The Data Quality card: "Needs more information", the reason, and the list of what is missing.
 
-**Say:** The agent has stopped it, said why, and written the email asking for the missing details.
+**Say:** The agent has stopped it, and said why.
 
-**Show:** The drafted email to the requester.
+**Do:** In the same card, click "Draft reply to the requester" to open it.
+
+**Show:** The drafted reply, and the "Post draft reply to Jira" button under it. Point to the button. Do not press it.
+
+**Say:** It has also written the reply asking for the missing details. One click sends it to the requester on their ticket.
 
 **Say:** The engineer has not spent a minute on it.
+
+[Under the card there are two closed rows, "Add context for the agents" and "Updates". Leave them closed.]
 
 [pause]
 
