@@ -34,7 +34,7 @@ One script for the whole session: nine slides, then the live demo. **20 minutes 
 
 **If you are behind:** at 5:00 you should be starting slide 6. If you are later than that, skip slide 6 and say "you will see this live in a moment". The demo shows the same journey. You must start the demo by 11:00, or it will not fit.
 
-**If you are behind in the demo:** skip the assistant question in Step 4. If Step 4 still ends after clock 15:40, skip Step 5 (the lead's view) too. Never skip Step 6.
+**If you are behind in the demo:** skip the optional part of Step 2 and the assistant question in Step 4. If Step 4 still ends after clock 15:40, skip Step 5 (the lead's view) too. Never skip Step 6.
 
 ## Before you start (30 minutes before)
 
@@ -42,7 +42,7 @@ One script for the whole session: nine slides, then the live demo. **20 minutes 
 - Check that you can sign in as all three people: an admin, a lead and an engineer.
 - To start from a clean state, sign in as the admin and press Reset demo. It puts the console and Jira back to the saved starting point of 1 December 2026, which includes the five insurance tickets. Do it at least 10 minutes before, not in front of the room.
 - Open these three tickets once, so they load fast later: AMS-28 "Insurance payment didn't go through", AMS-29 "Spelling mistake on the claim form page", and AMS-27 "Insurance payment didn't go through for deal 11111".
-- Check that the checkout tickets show as **one** incident on the Incidents page.
+- Check that the checkout tickets (AMS-15 to AMS-20) show as **one** storm on the Incidents page, with a "Declare major incident" button on it.
 - Close Jira, email and chat. Turn notifications off.
 - Keep the deck open in a second tab, on slide 6, in case the console fails.
 
@@ -359,15 +359,27 @@ AMS-29 and AMS-27 are the two tickets from slide 2. The room has already seen th
 
 **Say:** The agent has stopped it, and said why.
 
-**Do:** In the same card, click "Draft reply to the requester" to open it.
+**Do:** In the same card, click the glowing "Draft reply to the requester" button. The reply opens as a pop-up.
 
-**Show:** The drafted reply, and the "Post draft reply to Jira" button under it. Point to the button. Do not press it.
+**Show:** The drafted reply in the pop-up.
 
-**Say:** It has also written the reply asking for the missing details. One click sends it to the requester on their ticket.
+**Say:** It has also written the reply asking for the missing details.
+
+**Do:** Click Close. Point to the "Post draft reply to Jira" button at the bottom of the card. Do not press it.
+
+**Say:** One click sends it to the requester on their ticket.
 
 **Say:** The engineer has not spent a minute on it.
 
-[Under the card there are two closed rows, "Add context for the agents" and "Updates". Leave them closed.]
+[The next part is optional and takes about 30 seconds. Do it only if you are on time. If you skip it, leave the two closed rows under the card, "Add context for the agents" and "Updates", closed.]
+
+**Say:** And sometimes the engineer already knows the answer. Then there is no need to wait for the requester.
+
+**Do:** Under the card, open "Add context for the agents". Type: "The customer called. It is deal 20417. Deal history shows RETURNED with code PAD-RET-901." Click "Save and rerun".
+
+**Show:** The page says the agents are running. Wait for Data Quality to turn green.
+
+**Say:** The agent read my note together with the ticket. Now it has enough, and the ticket moves on.
 
 [pause]
 
@@ -430,6 +442,10 @@ AMS-29 and AMS-27 are the two tickets from slide 2. The room has already seen th
 **Show:** One incident card, with the linked tickets inside it.
 
 **Say:** The console grouped them into one incident. We work it once, not ten times. And the stakeholder update goes out on its own.
+
+**Do:** If you are on time, click "Declare major incident" on the card and confirm.
+
+**Say:** The lead decides when it is a major incident. The console records who declared it, and when.
 
 [pause]
 
@@ -519,4 +535,4 @@ AMS-29 and AMS-27 are the two tickets from slide 2. The room has already seen th
 
 ## After the session
 
-- Press Reset demo before the next run. It puts AMS-27 and AMS-29 back as they were. AMS-30 and AMS-31 are spare tickets of the same kind if you want a second example.
+- Press Reset demo before the next run. It puts AMS-27, AMS-28 and AMS-29 back as they were. AMS-30 and AMS-31 are spare tickets of the same kind if you want a second example.
