@@ -22,6 +22,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Textarea } from "@/components/ui/textarea";
 import { Table, TableBody, TableCell, TableHead, TableRow } from "@/components/ui/table";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api-client";
@@ -162,6 +163,37 @@ type Audit = { model?: string; input_tokens?: number; output_tokens?: number; la
 
 /** One agent verdict: what it decided, why, and (for a model call) what it cost.
  *  With `action` (the question to answer on a fix), that comes right after the steps and the rest folds under it. */
+/** The reply an agent drafted for the requester, opened as a pop-up. Its button glows until it has been opened once. */
+function DraftReply({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const [seen, setSeen] = useState(false);
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <Button
+        size="xs"
+        variant="outline"
+        className={cn("w-fit border-primary/40 bg-primary/5 text-primary", !seen && "glow-pulse")}
+        onClick={() => {
+          setOpen(true);
+          setSeen(true);
+        }}
+      >
+        Draft reply to the requester
+      </Button>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Draft reply to the requester</DialogTitle>
+          <DialogDescription>Written by the agent from what is missing on the ticket. Nothing is sent until you send it.</DialogDescription>
+        </DialogHeader>
+        <p className="whitespace-pre-wrap break-words rounded-lg border border-border bg-muted px-3 py-2 text-[13px]">{text}</p>
+        <DialogFooter>
+          <DialogClose render={<Button variant="secondary" />}>Close</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function Run({ run, action, children }: { run: AgentRun; action?: React.ReactNode; children?: React.ReactNode }) {
   const o = run.output;
   // Resolution only: runbook id -> ranking factor from engineers' ratings on tickets of the same kind.
@@ -192,7 +224,7 @@ function Run({ run, action, children }: { run: AgentRun; action?: React.ReactNod
         {typeof o.score === "number" && <span>Score: {o.score} of 6</span>}
         {run.agent === "knowledge_builder" && typeof o.article === "string" && <span>Article: <span className="font-mono">{o.article}</span></span>}
         {run.agent === "knowledge_builder" && typeof (o.draft as { draft_id?: number } | undefined)?.draft_id === "number" && (
-          <Link href="/agents/knowledge" className="font-semibold text-primary">
+          <Link href="/agents/knowledge" className="glow-pulse rounded-md border border-primary/40 bg-primary/5 px-2 py-0.5 font-semibold text-primary">
             Draft #{(o.draft as { draft_id: number }).draft_id} awaiting review
           </Link>
         )}
@@ -221,12 +253,7 @@ function Run({ run, action, children }: { run: AgentRun; action?: React.ReactNod
           <span>Based on ratings for tickets with the same application and triage rule.</span>
         </p>
       )}
-      {chase && (
-        <details>
-          <summary className="cursor-pointer text-xs font-semibold text-primary">Draft reply to the requester</summary>
-          <p className="mt-1 whitespace-pre-wrap break-words rounded-lg border border-border bg-muted px-3 py-2">{chase}</p>
-        </details>
-      )}
+      {chase && <DraftReply text={chase} />}
       {signals && (
         <details>
           <summary className="cursor-pointer text-xs font-semibold text-primary">Signals evaluated</summary>
@@ -698,7 +725,7 @@ function ClosureEdit({ ticketId, run, notes, onSaved }: { ticketId: string; run:
       />
       <div className="flex flex-wrap items-center gap-2">
         {canAccept && (
-          <Button size="sm" disabled={busy || saved !== null} onClick={() => decide("accepted")}>
+          <Button size="sm" className="glow-pulse" disabled={busy || saved !== null} onClick={() => decide("accepted")}>
             Accept draft
           </Button>
         )}
@@ -989,7 +1016,7 @@ function ClosureNote({
               </div>
             ) : (
               <div className="flex flex-wrap items-center gap-2">
-                <Button size="sm" disabled={busy || doing !== null} onClick={() => call("approve", () => pipelineService.leadReview(ticket.id, { action: "approved", reviewer: person }))}>
+                <Button size="sm" className="glow-pulse" disabled={busy || doing !== null} onClick={() => call("approve", () => pipelineService.leadReview(ticket.id, { action: "approved", reviewer: person }))}>
                   {doing === "approve" ? <LoaderCircle className="animate-spin" /> : <Check />}
                   Approve closure note
                 </Button>
@@ -1004,7 +1031,7 @@ function ClosureNote({
         </div>
       ) : needsReview ? (
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-2.5">
-          <Button size="sm" disabled={busy || doing !== null || edited || gap || !saved.trim()} onClick={() => call("submit", () => pipelineService.submitReview(ticket.id, person))}>
+          <Button size="sm" className="glow-pulse" disabled={busy || doing !== null || edited || gap || !saved.trim()} onClick={() => call("submit", () => pipelineService.submitReview(ticket.id, person))}>
             {doing === "submit" ? <LoaderCircle className="animate-spin" /> : <Send />}
             {doing === "submit" ? "Submitting…" : "Submit for lead approval"}
           </Button>
@@ -1014,7 +1041,7 @@ function ClosureNote({
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-2.5">
-          <Button size="sm" disabled={blocked || busy || doing !== null || edited || gap || !saved.trim()} onClick={() => call("send", () => pipelineService.closeInJira(ticket.id, person))}>
+          <Button size="sm" className="glow-pulse" disabled={blocked || busy || doing !== null || edited || gap || !saved.trim()} onClick={() => call("send", () => pipelineService.closeInJira(ticket.id, person))}>
             {doing === "send" ? <LoaderCircle className="animate-spin" /> : <Send />}
             {doing === "send" ? (fromJira ? "Sending…" : "Closing…") : fromJira ? `Send closure note to ${source}` : `Mark as closed in ${source}`}
           </Button>

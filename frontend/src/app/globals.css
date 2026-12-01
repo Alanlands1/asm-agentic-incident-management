@@ -183,6 +183,27 @@
   }
 }
 
+/* On a ticket, what an agent prepared for the person glows in and out: the draft reply until it has been opened, the closure
+   note's next step while it can be pressed, and a knowledge draft awaiting review. Never an answer to a choice
+   (agreeing with a priority, saying a fix worked): a glow there would steer the answer. */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px color-mix(in oklab, var(--primary) 22%, transparent),
+      0 0 16px 2px color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+}
+.glow-pulse {
+  animation: glow-pulse 1.8s ease-in-out infinite;
+}
+.glow-pulse:disabled {
+  animation: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
