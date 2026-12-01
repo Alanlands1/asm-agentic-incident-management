@@ -63,6 +63,77 @@
   .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
   .cover .foot { display: flex; justify-content: space-between; position: relative; }
 
+  /* two tickets: each one drawn as the page it arrives on */
+  .tickets { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; min-height: 0; }
+  .tcol { display: flex; flex-direction: column; align-items: center; min-height: 0; }
+  .from { flex: none; display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 9px; border: 1px solid var(--red-line); }
+  .from .icon { width: 38px; height: 38px; border-radius: 10px; background: var(--red); display: grid; place-items: center; }
+  .from .icon svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .from b { display: block; font-size: 17px; font-weight: 700; line-height: 1.2; }
+  .from .mono { font-size: 10px; letter-spacing: 0.14em; }
+  /* the arrow never stops: dashes run down the line and a dot travels with them */
+  .down { flex: none; width: 24px; height: 52px; margin: 4px 0; overflow: visible; }
+  .down .dash { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 7; animation: march 0.9s linear infinite; }
+  .down .tip { fill: var(--red); }
+  .down .pkt { fill: var(--red); }
+  .shot { flex: 1; align-self: stretch; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; box-shadow: 0 14px 34px rgba(23, 19, 15, 0.13); font-family: "Segoe UI", Arial, sans-serif; color: #172b4d; }
+  .shot .nav { flex: none; height: 38px; display: flex; align-items: center; gap: 16px; padding: 0 16px; font-size: 13px; color: #44546f; border-bottom: 1px solid #dfe1e6; }
+  .shot .logo { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #172b4d; }
+  .shot .logo i { width: 13px; height: 13px; border-radius: 3px; background: #0c66e4; transform: rotate(45deg); }
+  .shot .btn { background: #0c66e4; color: #fff; border-radius: 4px; padding: 4px 11px; font-size: 12.5px; font-weight: 600; }
+  .shot .find { margin-left: auto; width: 150px; height: 24px; display: flex; align-items: center; padding: 0 9px; border: 1px solid #c1c7d0; border-radius: 5px; font-size: 12px; color: #8590a2; }
+  .shot .me { width: 24px; height: 24px; border-radius: 50%; background: #8777d9; }
+  .shot .page { flex: 1; min-height: 0; padding: 13px 20px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .shot .crumb { font-size: 12.5px; color: #626f86; display: flex; align-items: center; gap: 6px; }
+  .shot .crumb b { font-weight: 500; color: #0c66e4; }
+  .shot .type { width: 15px; height: 15px; border-radius: 4px; background: #e5493a; display: grid; place-items: center; }
+  .shot .type::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .shot h3 { font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.005em; color: #172b4d; }
+  .shot p { font-size: 15.5px; line-height: 1.5; color: #172b4d; }
+  .shot .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 250px; gap: 20px; margin-top: 4px; }
+  .shot .lbl { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .shot .box { margin-top: 6px; border: 1px solid #c1c7d0; border-radius: 5px; padding: 7px 10px; font-size: 13px; color: #8590a2; }
+  .shot .details { align-self: start; border: 1px solid #dfe1e6; border-radius: 6px; }
+  .shot .details .lbl { margin: 0; padding: 8px 12px; border-bottom: 1px solid #dfe1e6; }
+  .shot dl { display: grid; grid-template-columns: 76px 1fr; gap: 10px 8px; align-items: center; padding: 12px 12px 40px; font-size: 13px; }
+  .shot dt { color: #626f86; } .shot dd { margin: 0; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .shot .loz { font-size: 11px; font-weight: 700; letter-spacing: 0.03em; background: #dfe1e6; color: #44546f; border-radius: 3px; padding: 2px 6px; }
+  .shot .av { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #f79233; color: #fff; font-size: 11px; font-weight: 700; font-style: normal; display: grid; place-items: center; }
+  .shot .up { width: 15px; height: 15px; fill: none; stroke: #c9372c; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  /* the one field the slide is about: ringed, with a label hanging off it */
+  .hot { position: relative; align-self: start; justify-self: start; border-radius: 5px; padding: 2px 7px; margin: -2px -7px; font-weight: 700 !important; outline: 2.5px solid var(--red); animation: ring 1.6s ease-out infinite; }
+  .hot::after { content: attr(data-note); position: absolute; left: -3px; top: calc(100% + 8px); white-space: nowrap; background: var(--red); color: #fff; font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 5px; padding: 3px 8px; }
+  .details .hot::after { left: -87px; }
+  @keyframes ring { from { box-shadow: 0 0 0 0 rgba(194, 15, 47, 0.45); } to { box-shadow: 0 0 0 11px rgba(194, 15, 47, 0); } }
+  .mail .nav { background: #0f6cbd; border-bottom: 0; color: #fff; }
+  .mail .logo { color: #fff; } .mail .logo svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mail .find { margin: 0 auto; width: 250px; border: 0; background: #fff; }
+  .mail .me { background: #fff; opacity: 0.85; }
+  .mail .page { flex-direction: row; gap: 0; padding: 0; }
+  .mail .folders { flex: none; width: 138px; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; background: #f5f6f8; border-right: 1px solid #dfe1e6; font-size: 13px; color: #44546f; }
+  .mail .folders span { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 5px; }
+  .mail .folders .on { background: #cfe4fa; color: #0f548c; font-weight: 700; }
+  .mail .msg { flex: 1; min-width: 0; padding: 14px 20px; display: flex; flex-direction: column; gap: 9px; }
+  .mail .sender { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #626f86; padding-bottom: 9px; border-bottom: 1px solid #dfe1e6; }
+  .mail .sender .av { width: 32px; height: 32px; font-size: 14px; background: #0f6cbd; }
+  .mail .sender b { display: block; font-size: 14px; color: #172b4d; }
+  .mail .sender em { margin-left: auto; font-style: normal; font-size: 12px; }
+  .mail .acts { margin-top: auto; display: flex; gap: 8px; }
+  .mail .acts span { border: 1px solid #c1c7d0; border-radius: 5px; padding: 5px 13px; font-size: 12.5px; font-weight: 600; color: #44546f; }
+  .shot .verdict { flex: none; display: flex; align-items: center; gap: 16px; padding: 11px 20px; background: var(--green-soft); border-top: 1px solid var(--green-line); font-family: var(--sans); }
+  .shot .verdict .mono { display: block; color: var(--green); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; }
+  .shot .verdict p { font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .shot .verdict .prio { margin-left: auto; font-family: var(--mono); font-size: 19px; font-weight: 600; white-space: nowrap; background: var(--green); color: #fff; border-radius: 8px; padding: 6px 14px; }
+  .shot .verdict .prio s { opacity: 0.6; font-weight: 500; }
+  /* the engineer's questions: a pop-up over both pages, gone again on the next click */
+  .pop { position: absolute; inset: 0; margin: auto; width: 560px; height: fit-content; padding: 26px 32px 28px; background: var(--dark); color: #fff; border-radius: 18px; box-shadow: 0 30px 70px rgba(23, 19, 15, 0.45), 0 0 0 2000px rgba(249, 247, 243, 0.62); pointer-events: none; }
+  .pop .mono { color: var(--gold); font-weight: 600; letter-spacing: 0.14em; }
+  .pop h3 { font-family: var(--serif); font-weight: 600; font-size: 30px; margin: 6px 0 16px; }
+  .pop ol { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .pop li { display: flex; align-items: center; gap: 14px; font-size: 21px; font-weight: 600; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 12px 16px; }
+  .pop li i { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--red); font-style: normal; font-family: var(--serif); font-size: 19px; display: grid; place-items: center; }
+  .slide.on > .pop { animation: none; }
+
   /* 2 challenge */
   .gaps { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
   /* a card appears on its own click: until then its place in the grid stays empty */
@@ -201,6 +272,10 @@
   .capcol { display: flex; flex-direction: column; gap: 11px; min-height: 0; }
   .capcol > .mono { color: var(--red); letter-spacing: 0.16em; }
   .cap { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 13px 18px 11px; border-left: 3px solid var(--red); }
+  .cap.plain { border-left-color: var(--ink); }
+  .cap.plain svg { stroke: var(--ink); }
+  .cap.plain .tag { color: var(--ink); }
+  .key2 { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: baseline; }
   .cap .top { display: flex; align-items: center; gap: 10px; }
   .cap svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .cap b { font-size: 17px; font-weight: 600; color: var(--ink); }
@@ -243,6 +318,18 @@
   .tick { background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; font-size: 14px; font-weight: 600; display: flex; gap: 10px; }
   .tick::before { content: "✓"; color: var(--red); }
   .fine { font-size: 12.5px; color: var(--muted); margin-top: auto; line-height: 1.45; }
+  .raghero { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--red-soft); border: 1px solid var(--red-line); border-radius: 12px; padding: 14px 18px; }
+  .raghero .bignum { color: var(--red); }
+  .raghero h3 { font-size: 22px; }
+  .raghero p { font-size: 13.5px; line-height: 1.4; color: var(--text); margin-top: 3px; }
+  .raghero .bar { height: 9px; border-radius: 5px; background: #fff; border: 1px solid var(--red-line); overflow: hidden; margin-top: 9px; }
+  .raghero .bar i { display: block; width: 95%; height: 100%; background: var(--red); transform-origin: left; }
+  .rag3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ragm { background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; }
+  .ragm b { display: block; font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--green); }
+  .ragm span { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin: 2px 0; }
+  .ragm small { display: block; font-size: 11.5px; line-height: 1.35; color: var(--muted); }
+  .score.slim { padding: 6px 0; font-size: 13.5px; }
 
   /* 8 controls */
   .gates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; flex: 1; min-height: 0; }
@@ -342,7 +429,27 @@
     </div>
   </section>
 
-  <!-- 2 challenge -->
+  <!-- 2 two tickets -->
+  <section class="slide" data-steps="3">
+    <div class="head"><div class="brand"><i></i>AMS Console</div>
+      <div><h2>Two tickets, the same morning</h2><p class="mono">Two different sources · The priority is the requester’s guess</p></div></div>
+    <div class="tickets">
+      <div class="tcol"><div class="card from"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span><div><b>Jira</b><span class="mono">Raised as a ticket</span></div></div><svg class="down" viewBox="0 0 24 52" aria-hidden="true"><path class="dash" d="M12 2v38"/><circle class="pkt" cx="12" cy="3" r="4.500"><animate attributeName="cy" values="3;38" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.75;1" dur="1.2s" repeatCount="indefinite"/></circle><path class="tip" d="M12 51 5 39h14z"/></svg>
+        <div class="card shot"><div class="nav"><span class="logo"><i></i>Jira</span><span>Your work</span><span>Projects</span><span>Filters</span><span class="btn">Create</span><span class="find">Search</span><span class="me"></span></div>
+          <div class="page"><div class="crumb">Projects / AMS Support / <span class="type"></span><b>AMS-29</b></div><h3>Spelling mistake on the claim form page</h3>
+            <div class="cols"><div><p class="lbl">Description</p><p>There is a spelling mistake on the claim form page: the heading says ‘Disabilty claim’. Customers can still submit the form. Top priority please.</p><p class="lbl" style="margin-top:16px">Activity</p><div class="box">Add a comment…</div></div>
+              <div class="details"><p class="lbl">Details</p><dl><dt>Status</dt><dd><span class="loz">TO DO</span></dd><dt>Assignee</dt><dd>Unassigned</dd><dt>Reporter</dt><dd><i class="av">R</i>Requester</dd><dt>Application</dt><dd>CreditorProtect</dd><dt>Priority</dt><dd class="hot" data-note="Picked by the requester"><svg class="up" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 5-5 5 5M3 13l5-5 5 5"/></svg>Highest · P1</dd></dl></div></div></div>
+          <div class="verdict reveal" data-open="2"><div><span class="mono">With the console · Triage</span><p>Cosmetic. Nobody is blocked, so it can wait.</p></div><span class="prio"><s>P1</s> → P5</span></div></div></div>
+      <div class="tcol"><div class="card from"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.500 9 6 9-6"/></svg></span><div><b>Support mailbox</b><span class="mono">Sent as an email</span></div></div><svg class="down" viewBox="0 0 24 52" aria-hidden="true"><path class="dash" d="M12 2v38"/><circle class="pkt" cx="12" cy="3" r="4.500"><animate attributeName="cy" values="3;38" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.75;1" dur="1.2s" repeatCount="indefinite"/></circle><path class="tip" d="M12 51 5 39h14z"/></svg>
+        <div class="card shot mail"><div class="nav"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.500 9 6 9-6"/></svg>Mail</span><span class="find">Search</span><span class="me"></span></div>
+          <div class="page"><div class="folders"><span class="on">Inbox <b>1</b></span><span>Drafts</span><span>Sent</span><span>Archive</span></div>
+            <div class="msg"><h3>Insurance payment didn’t go through for deal 11111</h3><div class="sender"><i class="av">R</i><div><b>Requester</b>To: AMS Support</div><em>Today</em></div><p>Hi team,</p><p>The insurance payment didn’t go through for deal 11111. Deal history shows RETURNED with code PAD-RET-901. Please check before the customer’s cover is affected.</p><p style="margin-bottom:26px"><span class="hot" data-note="Written by the requester">Priority: Medium</span></p><p>Thanks</p><div class="acts"><span>Reply</span><span>Forward</span></div></div></div>
+          <div class="verdict reveal" data-open="2"><div><span class="mono">With the console · Triage</span><p>A failed payment puts cover at risk. The SLA clock starts.</p></div><span class="prio"><s>Medium</s> → P2</span></div></div></div>
+    </div>
+    <div class="pop reveal" data-open="1" data-close="2"><p class="mono">Every day, before any real work</p><h3>The engineer has to ask</h3><ol><li><i>?</i>Is this ticket complete?</li><li><i>?</i>Is the priority right?</li><li><i>?</i>Has someone solved this before?</li></ol></div>
+  </section>
+
+  <!-- 3 challenge -->
   <section class="slide" data-steps="6">
     <div class="head"><div class="brand"><i></i>AMS Console</div>
       <div><h2>Six gaps slow every incident</h2><p class="mono">The problems the console was built to fix</p></div></div>
@@ -356,7 +463,7 @@
     </div>
   </section>
 
-  <!-- 3 knowledge -->
+  <!-- 4 knowledge -->
   <section class="slide" data-steps="2">
     <div class="head"><div class="brand"><i></i>AMS Console</div>
       <div><h2>The knowledge exists. Finding it takes too long.</h2><p class="mono">The console does the joining</p></div></div>
@@ -376,7 +483,7 @@
     </div>
   </section>
 
-  <!-- 4 agents -->
+  <!-- 5 agents -->
   <section class="slide" data-steps="6">
     <div class="head"><div class="brand"><i></i>AMS Console</div>
       <div><h2>Five agents, each with one job</h2><p class="mono">What each one reads and what it produces</p></div></div>
@@ -385,7 +492,7 @@
       <div class="card agentcard" data-open="1"><svg class="hop" viewBox="0 0 44 190" aria-hidden="true"><path class="line" pathLength="1" d="M3 180C30 180 12 14 33 14"/><path class="tip" d="M42 14 31 9v10z"/></svg><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h12l-2.5 4 2.5 4H5"/></svg></span><span class="tagbox">A2</span></div><h3>Triage</h3><p class="key">Priority from the rulebook, not the requester</p><div class="io"><div><span class="mono">Reads</span><p>The ticket and the business rulebook</p></div><div class="out"><span class="mono">Produces</span><p>Priority and application. Big changes go to an engineer for review</p></div></div></div>
       <div class="card agentcard" data-open="2"><svg class="hop" viewBox="0 0 44 190" aria-hidden="true"><path class="line" pathLength="1" d="M3 180C30 180 12 14 33 14"/><path class="tip" d="M42 14 31 9v10z"/></svg><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg></span><span class="tagbox">A3</span></div><h3>Resolution</h3><p class="key">A suggested fix with its sources</p><div class="io"><div><span class="mono">Reads</span><p>Runbooks and similar closed tickets</p></div><div class="out"><span class="mono">Produces</span><p>Fix steps, each with the source it came from</p></div></div></div>
       <div class="card agentcard" data-open="3"><svg class="hop" viewBox="0 0 44 190" aria-hidden="true"><path class="line" pathLength="1" d="M3 180C30 180 12 14 33 14"/><path class="tip" d="M42 14 31 9v10z"/></svg><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="m13.5 6.5 4 4"/></svg></span><span class="tagbox">A4</span></div><h3>Closure Quality</h3><p class="key">Complete, consistent closure notes</p><div class="io"><div><span class="mono">Reads</span><p>The engineer’s closure note</p></div><div class="out"><span class="mono">Produces</span><p>A score for cause, action and check, and a drafted note with the gaps marked</p></div></div></div>
-      <div class="card agentcard" data-open="4"><svg class="hop" viewBox="0 0 44 190" aria-hidden="true"><path class="line" pathLength="1" d="M3 180C30 180 12 14 33 14"/><path class="tip" d="M42 14 31 9v10z"/></svg><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg></span><span class="tagbox">A5</span></div><h3>Knowledge Builder</h3><p class="key">Turns good fixes into knowledge</p><div class="io"><div><span class="mono">Reads</span><p>Resolved tickets and existing articles</p></div><div class="out"><span class="mono">Produces</span><p>A new article draft, or a problem record for repeat issues</p></div></div></div>
+      <div class="card agentcard" data-open="4"><svg class="hop" viewBox="0 0 44 190" aria-hidden="true"><path class="line" pathLength="1" d="M3 180C30 180 12 14 33 14"/><path class="tip" d="M42 14 31 9v10z"/></svg><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg></span><span class="tagbox">A5</span></div><h3>Knowledge Builder</h3><p class="key">Turns good fixes into knowledge</p><p style="font-size:13px;line-height:1.4;margin-top:6px"><b style="color:var(--red)">Example</b> The fix for a failed insurance payment becomes an article, so the next engineer finds it in one search.</p><div class="io"><div><span class="mono">Reads</span><p>Resolved tickets and existing articles</p></div><div class="out"><span class="mono">Produces</span><p>A new article draft, or a problem record for repeat issues</p></div></div></div>
     </div>
     <div class="three reveal" data-open="5" style="margin-top:14px">
       <div class="card feature"><p class="mono">Lead desk</p><p class="key">The right engineer, without a round of messages</p><p>Assigns by shift hours, leave and open load. The lead steps in only when everyone is at their limit.</p></div>
@@ -395,7 +502,7 @@
     <p class="mono planned reveal" data-open="5">Planned · Ask a question · Log analyzer · Problem records</p>
   </section>
 
-  <!-- 5 pipeline -->
+  <!-- 6 pipeline -->
   <section class="slide" data-steps="9" id="pipeline">
     <div class="head"><div class="brand"><i></i>AMS Console</div>
       <div><h2>One ticket, five connected agents</h2><p class="mono">Each agent hands its result to the next</p></div>
@@ -442,34 +549,39 @@
     <div id="tkt" aria-hidden="true"><span>Insurance payment failed</span><span id="tktag"></span></div>
   </section>
 
-  <!-- 6 capabilities -->
+  <!-- 7 capabilities -->
   <section class="slide" data-steps="3">
     <div class="head"><div class="brand"><i></i>AMS Console</div>
-      <div><h2>Twelve capabilities working together</h2><p class="mono">Accurate answers · Faster handling · Under control</p></div></div>
+      <div><h2>Twelve capabilities working together</h2><p class="mono"><i class="key2" style="background:var(--red)"></i>AI: 5 &nbsp;·&nbsp; <i class="key2" style="background:var(--ink)"></i>Not AI: 7 &nbsp;·&nbsp; Built on industry-standard tools</p></div></div>
     <div class="capgrid">
-      <div class="capcol reveal" data-open="0"><p class="mono">Accurate answers</p><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.500M20 13a8 8 0 0 1-14 4.500"/><path d="M18.500 2.500v4h-4M5.500 21.500v-4h4"/></svg><b>Agentic search</b></div><p>The agent decides what to search, reads the results and searches again, up to five times.</p><span class="tag">Search loop</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg><b>Hybrid search</b></div><p>Vector search (pgvector) plus full-text search, fused by reciprocal rank. One known issue per chunk.</p><span class="tag">Search + semantic fusion</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4 4v4h4M12 8v4l3 2"/></svg><b>Similar closed tickets</b></div><p>Resolved cases are saved with names masked and offered to the next search.</p><span class="tag">Case memory</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h4v4c0 2-1 3.2-3 3.5M14 8h4v4c0 2-1 3.2-3 3.5"/></svg><b>Quote check</b></div><p>A model’s finding counts only when its exact quote is in the ticket.</p><span class="tag">Quality gate</span></div></div>
-      <div class="capcol reveal" data-open="1"><p class="mono">Faster handling</p><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h6M15 17l2 2 4-4"/></svg><b>Rules first, then the model</b></div><p>Rules settle what is certain. The model is asked once, for the rest.</p><span class="tag">Speed + cost control</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-9 5 9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><b>Incident grouping</b></div><p>A burst of related tickets becomes one incident with a main ticket.</p><span class="tag">Storm detection</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>SLA clock</b></div><p>Time left on every ticket, a watch state at 50% used, and a breach flag.</p><span class="tag">Deadline tracking</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><b>Automatic assignment</b></div><p>Assigns by shift hours, leave and each engineer’s open load, up to a limit.</p><span class="tag">Workload routing</span></div></div>
-      <div class="capcol reveal" data-open="2"><p class="mono">Under control</p><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>Team-owned rule builder</b></div><p>Ten operators, on existing or new tickets, with run history and revert.</p><span class="tag">Team-set rules</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>PII masking</b></div><p>Presidio masks names, emails, phones and IDs before storage and before any model call.</p><span class="tag">Data privacy controls</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Tracing and change history</b></div><p>Model calls are traced. Every settings change is recorded, with who and when.</p><span class="tag">Operational audit trail</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><b>Reports</b></div><p>By application, agent, outcome and engineer, with CSV download.</p><span class="tag">Leadership reporting</span></div></div>
+      <div class="capcol reveal" data-open="0"><p class="mono">Accurate answers</p><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.500M20 13a8 8 0 0 1-14 4.500"/><path d="M18.500 2.500v4h-4M5.500 21.500v-4h4"/></svg><b>Agentic search</b></div><p>The agent decides what to search, reads the results and searches again, up to five times.</p><span class="tag">Search loop</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg><b>Hybrid search</b></div><p>Vector search (pgvector) plus full-text search, fused by reciprocal rank. One known issue per chunk.</p><span class="tag">Search + semantic fusion</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4 4v4h4M12 8v4l3 2"/></svg><b>Similar closed tickets</b></div><p>Resolved cases are saved with names masked and offered to the next search.</p><span class="tag">Case memory</span></div><div class="card cap plain"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h4v4c0 2-1 3.2-3 3.5M14 8h4v4c0 2-1 3.2-3 3.5"/></svg><b>Quote check</b></div><p>A model’s finding counts only when its exact quote is in the ticket.</p><span class="tag">Quality gate</span></div></div>
+      <div class="capcol reveal" data-open="1"><p class="mono">Faster handling</p><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h6M15 17l2 2 4-4"/></svg><b>Rules first, then the model</b></div><p>Rules settle what is certain. The model is asked once, for the rest.</p><span class="tag">Speed + cost control</span></div><div class="card cap plain"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-9 5 9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><b>Incident grouping</b></div><p>A burst of related tickets becomes one incident with a main ticket.</p><span class="tag">Storm detection</span></div><div class="card cap plain"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>SLA clock</b></div><p>Time left on every ticket, a watch state at 50% used, and a breach flag.</p><span class="tag">Deadline tracking</span></div><div class="card cap plain"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><b>Automatic assignment</b></div><p>Assigns by shift hours, leave and each engineer’s open load, up to a limit.</p><span class="tag">Workload routing</span></div></div>
+      <div class="capcol reveal" data-open="2"><p class="mono">Under control</p><div class="card cap plain"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>Team-owned rule builder</b></div><p>Ten operators, on existing or new tickets, with run history and revert.</p><span class="tag">Team-set rules</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>PII masking</b></div><p>Presidio masks names, emails, phones and IDs before storage and before any model call.</p><span class="tag">Data privacy controls</span></div><div class="card cap plain"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Tracing and change history</b></div><p>Model calls are traced. Every settings change is recorded, with who and when.</p><span class="tag">Operational audit trail</span></div><div class="card cap plain"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><b>Reports</b></div><p>By application, agent, outcome and engineer, with CSV download.</p><span class="tag">Leadership reporting</span></div></div>
     </div>
   </section>
 
-  <!-- 7 measured -->
+  <!-- 8 measured -->
   <section class="slide" data-steps="3">
     <div class="head"><div class="brand"><i></i>AMS Console</div>
-      <div><h2>What we have measured, and what is still open</h2><p class="mono">Agent scoring · Build health · Open items</p></div></div>
+      <div><h2>What we have measured, and what is still open</h2><p class="mono">AI quality score · Build health · Open items</p></div></div>
     <div class="measured">
       <div class="card measure reveal" data-open="0" style="border-top:3px solid var(--red)">
-        <p class="mono red">Agent scoring · against labelled cases</p>
-        <div class="bignum"><span data-count="5">5</span> <small>of 5 agents scored with recorded results</small></div>
-        <div class="band">190 of 190 scored cases passed</div>
-        <div>
-          <div class="score"><b>Data Quality</b><div><div class="bar"><i style="animation-delay:0.30s"></i></div><span><em>35/35</em> sample tickets · <em>16/16</em> borderline cases</span></div></div>
-          <div class="score"><b>Closure Quality</b><div><div class="bar"><i style="animation-delay:0.42s"></i></div><span><em>33/33</em> real notes · <em>21/21</em> labelled cases</span></div></div>
-          <div class="score"><b>Knowledge Builder</b><div><div class="bar"><i style="animation-delay:0.54s"></i></div><span><em>33/33</em> matched to the right article · <em>10/10</em> gaps found</span></div></div>
-          <div class="score"><b>Triage</b><div><div class="bar"><i style="animation-delay:0.66s"></i></div><span><em>32/32</em> sample tickets given the right priority</span></div></div>
-          <div class="score"><b>Resolution</b><div><div class="bar"><i style="animation-delay:0.78s"></i></div><span><em>10/10</em> cited the right article · faithfulness <em>0.93</em>, first 10 tickets</span></div></div>
+        <p class="mono red">AI quality score · RAGAS evaluation</p>
+        <div class="raghero"><div class="bignum">0.95</div><div><h3>Faithfulness</h3><p>Out of 1.00. The cause and steps in each answer are backed by the articles the agent read.</p><div class="bar"><i style="animation-delay:0.30s"></i></div></div></div>
+        <div class="band">RAGAS · Resolution agent · first 25 tickets</div>
+        <div class="rag3">
+          <div class="ragm"><b>25/25</b><span>Right article cited</span><small>The expected article is among its sources.</small></div>
+          <div class="ragm"><b>0.98</b><span>Context precision</span><small>The articles it read were the useful ones.</small></div>
+          <div class="ragm"><b>1.00</b><span>Context recall</span><small>The articles it read cover the full answer.</small></div>
         </div>
-        <p class="how" style="margin-top:12px"><b>How we scored</b>Small sets of tickets with a known right answer, written by the team; the support lead still has to confirm them. One scoring script per agent. Resolution uses RAGAS, with a second model as the judge.</p>
+        <p class="mono" style="margin-top:4px">All 5 agents · 205 of 205 cases passed</p>
+        <div>
+          <div class="score slim"><b>Data Quality</b><span><em>35/35</em> sample tickets · <em>16/16</em> borderline cases</span></div>
+          <div class="score slim"><b>Triage</b><span><em>32/32</em> sample tickets given the right priority</span></div>
+          <div class="score slim"><b>Closure Quality</b><span><em>33/33</em> real notes · <em>21/21</em> labelled cases</span></div>
+          <div class="score slim"><b>Knowledge Builder</b><span><em>33/33</em> right article · <em>10/10</em> gaps found</span></div>
+        </div>
+        <p class="how" style="margin-top:auto"><b>How we scored</b>RAGAS runs the Resolution agent on closed tickets with a known right article. A second model judges each answer. The team wrote the cases; the support lead still has to confirm them.</p>
       </div>
       <div class="card measure reveal" data-open="1" style="border-top:3px solid var(--red)">
         <p class="mono red">Build health · automated tests</p>
@@ -496,34 +608,7 @@
     </div>
   </section>
 
-  <!-- 8 controls -->
-  <section class="slide" data-steps="5">
-    <div class="head"><div class="brand"><i></i>AMS Console</div>
-      <div><h2>Four checkpoints between a ticket and an answer</h2><p class="mono">Where the model is limited, and where a person decides</p></div></div>
-    <div class="gates">
-      <div class="card gate reveal" data-open="0"><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="ok">✓</span></div><p class="mono red">1 · Before the model</p><h3>Mask personal data</h3><ul><li>Names, emails, phones, IDs, bank and card numbers become placeholders</li><li>The model sees placeholders only</li><li>Real values are put back locally</li></ul><p class="how"><b>How</b>Microsoft Presidio, plus the team’s own list of terms</p></div>
-      <div class="card gate reveal" data-open="1"><svg class="link" viewBox="0 0 40 24" aria-hidden="true"><path class="line" pathLength="1" d="M3 15Q19 1 30 12"/><path class="tip" d="M37 17 26 16l6-9z"/></svg><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h6M15 17l2 2 4-4"/></svg></span><span class="ok">✓</span></div><p class="mono red">2 · Around the model</p><h3>Limit the model</h3><ul><li>Rules decide first. The model is asked once, for the rest</li><li>A finding counts only with an exact quote from the ticket</li><li>A kill switch turns the model off</li></ul><p class="how"><b>How</b>Rules run in code · exact-text match on quotes · an admin setting</p></div>
-      <div class="card gate reveal" data-open="2"><svg class="link" viewBox="0 0 40 24" aria-hidden="true"><path class="line" pathLength="1" d="M3 15Q19 1 30 12"/><path class="tip" d="M37 17 26 16l6-9z"/></svg><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span class="ok">✓</span></div><p class="mono red">3 · After the model</p><h3>A person decides</h3><ul><li>Engineers accept, edit or reject each recommendation</li><li>A lead approves P1 and P2 closures</li><li>An expert reviews articles before publishing</li></ul><p class="how"><b>How</b>Review screens in the console, shown by role</p></div>
-      <div class="card gate reveal" data-open="3"><svg class="link" viewBox="0 0 40 24" aria-hidden="true"><path class="line" pathLength="1" d="M3 15Q19 1 30 12"/><path class="tip" d="M37 17 26 16l6-9z"/></svg><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span><span class="ok">✓</span></div><p class="mono red">4 · On record</p><h3>Keep the record</h3><ul><li>Each agent’s verdict and reason, next to the engineer’s decision</li><li>Every settings change, with who and when</li><li>Sign-in, three roles and a role check on every route</li></ul><p class="how"><b>How</b>A database record per agent run and per change · password or Atlassian sign-in</p></div>
-    </div>
-    <div class="card split reveal" data-open="4">
-      <div><p class="mono">The console does alone</p><div class="tags"><span>Assigns tickets</span><span>Groups incidents</span><span>Sends stakeholder updates on open P1 and P2 incidents · own off switch</span></div></div>
-      <div class="person"><p class="mono red">Always needs a person</p><div class="tags"><span>Accepting a priority change</span><span>Applying the fix</span><span>Sending the closure note</span><span>Publishing an article</span></div></div>
-    </div>
-  </section>
-
-  <!-- 9 roles -->
-  <section class="slide" data-steps="3">
-    <div class="head"><div class="brand"><i></i>AMS Console</div>
-      <div><h2>Three roles, one console</h2><p class="mono">Sign in with a password or an Atlassian account · The menu follows the role</p></div></div>
-    <div class="roles">
-      <div class="card role reveal" data-open="0"><header><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div><p class="mono red">Engineer</p><h3>Works the ticket</h3></div></header><p class="mono">Sees</p><div class="tick">My worklist, ordered by SLA time left</div><div class="tick">Ticket page with steps and the next action</div><div class="tick">Suggested fix and AI assistant</div><div class="tick">Closure note to complete and send</div><div class="decides"><p class="mono red">Decides</p><ul><li>Accepts or changes the priority</li><li>Applies the fix and records the result</li><li>Sends the closure note</li></ul></div></div>
-      <div class="card role reveal" data-open="1"><header><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.800 0 4.500 1.700 4.500 4.500"/></svg></span><div><p class="mono red">Lead</p><h3>Runs the team</h3></div></header><p class="mono">Sees</p><div class="tick">Lead desk: team load and reassigning</div><div class="tick">Team hours, leave and a limit on open tickets</div><div class="tick">Review queue for P1 and P2 closure notes</div><div class="tick">Incidents and stakeholder updates</div><div class="decides"><p class="mono red">Decides</p><ul><li>Reassigns when the team is at its limit</li><li>Approves P1 and P2 closure notes</li><li>Declares a major incident</li></ul></div></div>
-      <div class="card role reveal" data-open="2"><header><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><p class="mono red">Admin</p><h3>Configures and reports</h3></div></header><p class="mono">Sees</p><div class="tick">Rule builder with run history and revert</div><div class="tick">A page per agent with results and feedback</div><div class="tick">Reports and trends, with CSV download</div><div class="tick">“View as” to see any person’s console</div><div class="decides"><p class="mono red">Decides</p><ul><li>Writes the quality rules</li><li>Sets thresholds and SLA targets</li><li>Turns the model off</li></ul></div></div>
-    </div>
-  </section>
-
-  <!-- 10 backlog -->
+  <!-- 9 backlog -->
   <section class="slide" data-steps="4">
     <div class="head"><div class="brand"><i></i>AMS Console</div>
       <div><h2>Where it stands today, and what comes next</h2><p class="mono">10 of 18 capabilities working in the demo</p></div></div>
@@ -547,7 +632,7 @@
         <div class="item" style="--i:0"><b>ServiceNow connection</b><span>Loads from a spreadsheet today</span><em><i>Needs</i> access to the ServiceNow API</em></div>
         <div class="item" style="--i:1"><b>Support mailbox connection</b><span>Loads from sample emails today</span><em><i>Needs</i> access to the shared mailbox</em></div>
         <div class="item" style="--i:2"><b>SLA targets and incident thresholds</b><span>Working, values provisional</span><em><i>Needs</i> agreement with the support lead</em></div>
-        <div class="item" style="--i:3"><b>Resolution scoring</b><span>Scored on the first 10 tickets; full set still to run</span><em><i>Needs</i> a full run, and labels confirmed by the support lead</em></div>
+        <div class="item" style="--i:3"><b>Resolution scoring</b><span>Scored on the first 25 of 33 tickets; full set still to run</span><em><i>Needs</i> a full run, and labels confirmed by the support lead</em></div>
       </div></div>
       <div class="card col reveal" data-open="2"><header><b>4</b><div><span class="mono">Planned · roadmap</span><small>Next wave of capability</small></div></header><div class="items">
         <div class="item" style="--i:0"><b>Ask a question</b><span>Shown as “Soon” in the menu</span></div>
@@ -638,7 +723,7 @@
     slides.forEach((el, n) => el.classList.toggle("on", n === at));
     [...rail.children].forEach((el, n) => el.classList.toggle("on", n === at));
     document.getElementById("count").textContent = `${at + 1} / ${slides.length}`;
-    slide.querySelectorAll("[data-open]").forEach((el) => el.classList.toggle("open", step >= +el.dataset.open));
+    slide.querySelectorAll("[data-open]").forEach((el) => el.classList.toggle("open", step >= +el.dataset.open && !(step >= +(el.dataset.close ?? Infinity))));   // data-close: gone again from that step
     slide.querySelectorAll("[data-count]").forEach((el) => {   // numbers count up when their card opens
       const open = !!el.closest(".open");
       if (open && !el.dataset.ran) count(el);

@@ -1,25 +1,28 @@
 # AMS Console: live demo guide
 
-Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
+Step by step, **9 minutes**. Do this straight after slide 9. Deck and demo together are 20 minutes: about 10 for the deck, 9 for the demo, and almost a minute spare.
 
 - **Do** is what to click. **Say** is what to say. **Show** is what the room should notice.
 - [pause] means stop for two seconds.
 - Never switch to Jira during the demo. Everything happens in the console.
 - The demo uses the five insurance tickets, AMS-27 to AMS-31 (application: CreditorProtect). Rehearse once and adjust anything that differs.
+- AMS-29 and AMS-27 are the two tickets on slide 2. Say so: the room has already seen them.
+- The time after each step name is how long it should take. The clock in brackets is where you should be when it ends, counted from the start of the demo.
+- **If you are behind:** skip the assistant question in Step 4. If Step 4 still ends after 5:30, skip Step 5 (the lead's view) too. Never skip Step 6.
 
 ## Before the demo (30 minutes before)
 
-- Start the backend on port 8010 and the console on port 3010. Open the console in the browser, full screen.
+- Start the backend on port 8010 and the console on port 3000. Open the console at http://localhost:3000 in the browser, full screen. Use port 3000: the Atlassian sign-in only returns to that address.
 - Check that you can sign in as all three people: an admin, a lead and an engineer.
-- Do **not** press Reset demo unless you have rehearsed it: it has not been tried since the insurance tickets were added.
+- To start from a clean state, sign in as the admin and press Reset demo. It puts the console and Jira back to the saved starting point of 1 December 2026, which includes the five insurance tickets. Do it at least 10 minutes before, not in front of the room.
 - Open these three tickets once, so they load fast later: AMS-28 "Insurance payment didn't go through", AMS-29 "Spelling mistake on the claim form page", and AMS-27 "Insurance payment didn't go through for deal 11111".
 - Check that the checkout tickets show as **one** incident on the Incidents page.
 - Close Jira, email and chat. Turn notifications off.
-- Keep the deck open in a second tab, on slide 5, in case the console fails.
+- Keep the deck open in a second tab, on slide 6, in case the console fails.
 
-## Step 1: Sign in and the home page
+## Step 1: Sign in and the home page · 0:30 (ends 0:30)
 
-**Do:** Sign in as the admin. Stay on Home.
+**Do:** Be signed in as the admin before you switch to the console. Stay on Home.
 
 **Say:** This is the console. I am signed in as an admin, so I see everything.
 
@@ -29,7 +32,7 @@ Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
 
 [pause]
 
-## Step 2: Data Quality stops a bad ticket
+## Step 2: Data Quality stops a bad ticket · 1:00 (ends 1:30)
 
 **Do:** Open All tickets. Open AMS-28, "Insurance payment didn't go through".
 
@@ -45,11 +48,11 @@ Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
 
 [pause]
 
-## Step 3: Triage corrects the priority
+## Step 3: Triage corrects the priority · 1:30 (ends 3:00)
 
 **Do:** Go back. Open AMS-29, "Spelling mistake on the claim form page".
 
-**Say:** The requester marked this one as the highest priority. It is a spelling mistake. Customers can still submit the form.
+**Say:** You saw this one on the slide. The requester marked it as the highest priority. It is a spelling mistake. Customers can still submit the form.
 
 **Show:** The priority the agent set, P5, and the reason beside it.
 
@@ -59,7 +62,7 @@ Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
 
 **Do:** Go back. Open AMS-27, "Insurance payment didn't go through for deal 11111".
 
-**Say:** This is the opposite case. It was raised as Medium. But a customer's insurance payment has failed, and their cover is at risk.
+**Say:** And this is the other ticket from the slide. It was raised as Medium. But a customer's insurance payment has failed, and their cover is at risk.
 
 **Show:** The priority P2, the reason, and the SLA time left.
 
@@ -67,7 +70,7 @@ Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
 
 [pause]
 
-## Step 4: Resolution suggests the fix
+## Step 4: Resolution suggests the fix · 1:30 (ends 4:30)
 
 **Do:** Stay on AMS-27. Scroll to the Suggested fix.
 
@@ -79,13 +82,13 @@ Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
 
 **Say:** Every step shows where it came from. So the engineer can check it, not just trust it.
 
-**Do:** Type one question into the AI assistant on the ticket, for example: "What if the retry fails again?"
+**Do:** If you are on time, type one question into the AI assistant on the ticket, for example: "What if the retry fails again?" If you are behind, skip it.
 
 **Say:** And if something is unclear, the engineer can ask, right here on the ticket.
 
 [pause]
 
-## Step 5: The lead's view
+## Step 5: The lead's view · 1:15 (ends 5:45)
 
 **Do:** Use "View as" to become the lead. Open the Lead desk.
 
@@ -107,7 +110,7 @@ Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
 
 [pause]
 
-## Step 6: The engineer fixes and closes
+## Step 6: The engineer fixes and closes · 1:30 (ends 7:15)
 
 **Do:** Use "View as" to become the engineer. Open My worklist.
 
@@ -127,7 +130,7 @@ Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
 
 [pause]
 
-## Step 7: Knowledge Builder closes the loop
+## Step 7: Knowledge Builder closes the loop · 0:45 (ends 8:00)
 
 **Do:** Go back to the admin. Open Agents, then Knowledge Builder.
 
@@ -139,7 +142,7 @@ Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
 
 [pause]
 
-## Step 8: The team is in control
+## Step 8: The team is in control · 0:45 (ends 8:45)
 
 **Do:** Open Rule builder.
 
@@ -147,17 +150,15 @@ Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
 
 **Show:** One rule, then the Runs page with the revert button.
 
-**Do:** Open Reports.
-
-**Say:** And everything is reported: by application, by agent, by engineer.
-
 **Do:** Open Settings, then Change history.
 
-**Say:** Every change to a setting is recorded here, with who and when.
+**Say:** Every change to a setting is recorded here, with who and when. And there are reports by application, by agent and by engineer.
+
+[Do not open Reports unless someone asks: there is no time for it.]
 
 [pause]
 
-## Step 9: Close
+## Step 9: Close · 0:15 (ends 9:00)
 
 **Do:** Go back to Home. Take your hands off the keyboard.
 
@@ -171,11 +172,11 @@ Step by step, about 10 minutes. Do this after slide 10, or in place of slide 5.
 
 ## If something goes wrong
 
-- **A page is slow or blank:** say "let me show you the same thing on the slide", and go to slide 5 in the deck.
+- **A page is slow or blank:** say "let me show you the same thing on the slide", and go to slide 6 in the deck.
 - **The suggested fix is missing:** open another ticket that has one; say that the agent answers "no match" when no runbook covers the problem.
 - **Sign-in fails:** use the admin and "View as" for the other two roles.
 - **Someone asks to see Jira:** say that Jira is only the source and the destination, and the closure note is written back there.
 
 ## After the demo
 
-- Note which tickets you changed (AMS-27 and AMS-29), so the next run can use AMS-30 and AMS-31 in their place.
+- Press Reset demo before the next run. It puts AMS-27 and AMS-29 back as they were. AMS-30 and AMS-31 are spare tickets of the same kind if you want a second example.
