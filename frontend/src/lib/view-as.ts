@@ -6,15 +6,19 @@ import { apiClient } from "@/lib/api-client";
 // Who is signed in (the API's session cookie) and what their role may open.
 export type ViewRole = "admin" | "lead" | "engineer";
 
+/** A menu entry: a page's href, or a folded group of pages. */
+export type NavEntry = string | { fold: string; items: string[] };
+const hrefs = (entries: NavEntry[]) => entries.flatMap((e) => (typeof e === "string" ? [e] : e.items));
+
 /**
- * One entry per role: where they land and their menu (hrefs of the sidebar's items).
+ * One entry per role: where they land and their menu (hrefs of the sidebar's items, some folded into a group).
  * The menu is also every page they may open; no `nav` means every page.
  */
 export const ROLES: {
   value: ViewRole;
   label: string;
   home: string;
-  nav?: { label: string; items: string[] }[];
+  nav?: { label: string; items: NavEntry[] }[];
 }[] = [
   { value: "admin", label: "Admin", home: "/" },
   {
@@ -22,8 +26,7 @@ export const ROLES: {
     label: "Lead",
     home: "/lead",
     nav: [
-      { label: "Overview", items: ["/team", "/lead", "/my-tickets", "/incidents"] },
-      { label: "Tickets", items: ["/review", "/tickets"] },
+      { label: "Pages", items: ["/team", { fold: "Work queue", items: ["/incidents", "/review", "/lead"] }, "/board", "/tickets", "/my-tickets"] },
     ],
   },
   {
@@ -31,9 +34,7 @@ export const ROLES: {
     label: "Engineer",
     home: "/team",
     nav: [
-      { label: "My work", items: ["/team", "/my-tickets"] },
-      { label: "Tickets", items: ["/review", "/tickets"] },
-      { label: "Agents", items: ["/agents/resolution"] },
+      { label: "Pages", items: ["/team", { fold: "Work queue", items: ["/my-tickets", "/review"] }, "/board", "/tickets", "/agents/resolution"] },
     ],
   },
 ];
@@ -41,7 +42,7 @@ export const ROLES: {
 /** Whether the role's menu covers this page (or a page under it). */
 export function mayOpen(role: ViewRole, pathname: string): boolean {
   const nav = ROLES.find((r) => r.value === role)!.nav;
-  return !nav || nav.some((g) => g.items.some((href) => pathname === href || pathname.startsWith(`${href}/`)));
+  return !nav || nav.some((g) => hrefs(g.items).some((href) => pathname === href || pathname.startsWith(`${href}/`)));
 }
 
 export type User = { email: string; name: string; role: ViewRole };

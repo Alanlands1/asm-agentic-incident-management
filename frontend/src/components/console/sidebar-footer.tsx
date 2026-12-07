@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Code2, LoaderCircle, RefreshCw, RotateCcw } from "lucide-react";
+import { ChevronRight, Code2, LoaderCircle, MoreHorizontal, RefreshCw, RotateCcw } from "lucide-react";
 import { cn } from "cn";
 import { ResetDemoButton } from "@/components/console/reset-demo-button";
 import { Badge } from "@/components/ui/badge";
@@ -55,7 +55,7 @@ export function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
       <div className="flex flex-col gap-2 px-3">
         {last && (
           <span className="flex items-center gap-2 text-[11px] text-sidebar-foreground">
-            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-sidebar-foreground" />
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-sidebar-foreground/60" />
             <span>
               <span className="font-semibold">Jira</span> · last sync {time(last)}
             </span>
@@ -66,7 +66,7 @@ export function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
           variant="ghost"
           onClick={syncNow}
           disabled={syncing}
-          className="h-7 rounded-full border border-sidebar-foreground/60 text-[11px] text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          className="h-8 rounded-[10px] bg-raised text-xs text-sidebar-foreground shadow-raised hover:bg-muted hover:text-sidebar-foreground"
         >
           {syncing ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}
           {syncing ? "Syncing…" : "Sync now"}
@@ -77,7 +77,12 @@ export function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
           </span>
         )}
       </div>
-      <div className="flex flex-col gap-0.5 border-t border-sidebar-border pt-2.5">
+      <details className="group/more flex flex-col gap-0.5">
+        <summary className={cn(footerItem, "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
+          <MoreHorizontal className="size-3.5 shrink-0" aria-hidden="true" />
+          <span className="flex-1">More</span>
+          <ChevronRight className="size-3.5 shrink-0 transition-transform duration-200 group-open/more:rotate-90" aria-hidden="true" />
+        </summary>
         <a href="/docs" target="_blank" rel="noopener noreferrer" onClick={onNavigate} className={footerItem}>
           <Code2 className="size-3.5 shrink-0" aria-hidden="true" />
           API docs
@@ -86,12 +91,12 @@ export function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
           <ResetDemoButton variant="ghost" className={cn(footerItem, "rounded-lg hover:text-sidebar-foreground")}>
             <RotateCcw className="size-3.5" aria-hidden="true" />
             <span className="flex-1 text-left">Reset demo</span>
-            <Badge variant="outline" className="h-4 border-sidebar-foreground/60 px-1.5 text-[9px] text-sidebar-foreground">
+            <Badge variant="outline" className="h-4 border-sidebar-border px-1.5 text-[9px] text-sidebar-foreground">
               Demo
             </Badge>
           </ResetDemoButton>
         )}
-      </div>
+      </details>
     </div>
   );
 }

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { AlertCircle, CircleCheck, Play } from "lucide-react";
 
 const selectClass =
-  "h-8 w-full rounded-lg border border-input bg-background px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "h-8 w-full rounded-lg bg-raised shadow-raised px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 interface RunPipelineCardProps {
   onRun: (input: DQRunCreateInput) => Promise<void>;

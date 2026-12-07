@@ -39,8 +39,8 @@ export function Bars({ rows }: { rows: [string, number][] }) {
       {rows.map(([label, n]) => (
         <li key={label} className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)_2.5rem] md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_2.5rem] items-center gap-3 text-[13px]">
           <span className="break-words">{label}</span>
-          <span className="flex h-2 overflow-hidden rounded-full bg-accent" aria-hidden="true">
-            <span className="bg-foreground/70" style={{ width: `${(n / max) * 100}%` }} />
+          <span className="flex h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+            <span className="rounded-full bg-foreground/70 animate-in slide-in-from-left duration-700" style={{ width: `${(n / max) * 100}%` }} />
           </span>
           <span className="text-right tabular-nums text-muted-foreground">{n}</span>
         </li>

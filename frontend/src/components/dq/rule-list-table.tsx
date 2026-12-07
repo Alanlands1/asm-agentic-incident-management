@@ -31,7 +31,7 @@ export function RuleListTable({
 
   if (rules.length === 0) {
     return (
-      <Card className="border-dashed px-4 py-8 text-center text-muted-foreground">
+      <Card className="border border-dashed border-border-strong px-4 py-8 text-center text-muted-foreground">
         No DQ rules yet. Create your first rule above to get started.
       </Card>
     );

@@ -103,7 +103,7 @@ async def sync_now(db: AsyncSession = Depends(get_db)) -> SyncOut:
     if jira.sync_lock.locked():
         raise HTTPException(status_code=409, detail="A sync is already running")
     run = await jira.run_sync(db, "manual")
-    if run.queued:
+    if run.queued or await jira.unchecked(db):
         jira.start_agents()
     return SyncOut.model_validate(run)
 

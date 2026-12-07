@@ -145,7 +145,7 @@ export default function ResolutionPage() {
                 aria-label="Application"
                 value={selectedApp}
                 onChange={(e) => setSelectedApp(e.target.value)}
-                className="h-8 rounded-lg border border-input bg-background px-2.5 text-[13px] text-foreground outline-none transition-colors duration-[80ms] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="h-8 rounded-lg bg-raised shadow-raised px-2.5 text-[13px] text-foreground outline-none transition-colors duration-[80ms] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <option value="ALL">All Applications</option>
                 <option value="SalesConnect CRM">SalesConnect CRM</option>

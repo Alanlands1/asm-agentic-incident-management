@@ -33,7 +33,7 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
       onClick={toggle}
-      className="grid size-11 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground transition-colors duration-[80ms] hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+      className="grid size-11 shrink-0 place-items-center rounded-[8px] bg-raised text-foreground shadow-raised transition-colors duration-[80ms] hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
     >
       {dark ? <Sun className="size-5" aria-hidden="true" /> : <Moon className="size-5" aria-hidden="true" />}
     </button>

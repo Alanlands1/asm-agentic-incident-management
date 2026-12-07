@@ -54,8 +54,14 @@ type StoreTicket = {
   opened_at: string | null;
 };
 
+/** The first and last page and the ones around the current page; null marks a gap. */
+const pageNumbers = (page: number, total: number): (number | null)[] => {
+  const keep = [...new Set([1, page - 1, page, page + 1, total])].filter((n) => n >= 1 && n <= total).sort((a, b) => a - b);
+  return keep.flatMap((n, i) => (i && n - keep[i - 1] > 1 ? [null, n] : [n]));
+};
+
 const selectClass =
-  "h-8 w-full rounded-lg border border-input bg-background px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "h-8 w-full rounded-lg bg-raised shadow-raised px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export default function TicketsPage() {
   const admin = useViewAs() === "admin";
@@ -411,9 +417,25 @@ export default function TicketsPage() {
               <ChevronLeft />
               Previous
             </Button>
-            <span className="px-2 text-xs font-medium tabular-nums">
-              Page {page} of {totalPages}
-            </span>
+            {pageNumbers(page, totalPages).map((n, i) =>
+              n === null ? (
+                <span key={`gap-${i}`} className="px-1 text-xs text-muted-foreground" aria-hidden="true">
+                  …
+                </span>
+              ) : (
+                <Button
+                  key={n}
+                  variant={n === page ? "default" : "ghost"}
+                  size="sm"
+                  className="tabular-nums"
+                  aria-label={`Page ${n}`}
+                  aria-current={n === page ? "page" : undefined}
+                  onClick={() => setPage(n)}
+                >
+                  {n}
+                </Button>
+              )
+            )}
             <Button
               variant="secondary"
               size="sm"

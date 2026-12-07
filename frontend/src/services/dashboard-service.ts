@@ -10,11 +10,11 @@ export const dashboardService = {
     midnight.setHours(0, 0, 0, 0);
     return apiClient<DashboardSummary>(`/dashboard/summary?since=${encodeURIComponent(midnight.toISOString())}`);
   },
-  /** The last `days` days, ending today, cut at the viewer's local midnight. */
-  getTrends: (days: number) => {
+  /** The last `days` days, ending today, cut at the viewer's local midnight. `back` moves the window that many days earlier. */
+  getTrends: (days: number, back = 0) => {
     const first = new Date();
     first.setHours(0, 0, 0, 0);
-    first.setDate(first.getDate() - (days - 1));
+    first.setDate(first.getDate() - (days - 1) - back);
     return apiClient<Trends>(`/dashboard/trends?days=${days}&since=${encodeURIComponent(first.toISOString())}`);
   },
   /** Admin reports for the last `days` days. */

@@ -16,8 +16,8 @@ export function PersonChip() {
   if (!user) return null;
   const role = ROLES.find((r) => r.value === user.role)!;
   return (
-    <span className="hidden h-11 items-center gap-2 rounded-full border border-border bg-card py-1 pr-4 pl-1.5 sm:inline-flex">
-      <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-foreground text-xs font-bold text-background">
+    <span className="hidden h-11 items-center gap-2 rounded-[10px] bg-raised py-1 pr-4 pl-1.5 shadow-raised sm:inline-flex">
+      <span aria-hidden="true" className="grid size-8 place-items-center rounded-[8px] bg-foreground text-xs font-bold text-background">
         {initials(user.name)}
       </span>
       <span className="flex flex-col leading-tight">

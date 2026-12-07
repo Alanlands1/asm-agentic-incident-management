@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { cn } from "cn";
 import { SELECT } from "@/components/console/assign-control";
 import { apiClient } from "@/lib/api-client";
 import { ROLES, setPersona, useSignedIn, useUser, type User } from "@/lib/view-as";
@@ -29,7 +30,7 @@ export function PersonaSelect() {
   };
 
   return (
-    <select aria-label="View as" value={shown && shown.email !== me.email ? shown.email : ""} onChange={(e) => choose(e.target.value)} className={SELECT}>
+    <select aria-label="View as" value={shown && shown.email !== me.email ? shown.email : ""} onChange={(e) => choose(e.target.value)} className={cn(SELECT, "rounded-[10px] border-0 bg-raised shadow-raised")}>
       <option value="">Myself ({me.name})</option>
       {/* the chosen person stays listed while the list loads */}
       {(others.length ? others : shown && shown.email !== me.email ? [shown] : []).map((p) => (

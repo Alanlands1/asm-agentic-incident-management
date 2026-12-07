@@ -110,7 +110,7 @@ function Rich({ text }: { text: string }) {
 /** A proposed fix: the cause, numbered steps and how to check it, with Use as suggested fix. */
 function ProposalCard({ proposal, used, action }: { proposal: Proposal; used: boolean; action: React.ReactNode }) {
   return (
-    <div className={cn("flex flex-col gap-3 rounded-xl border bg-card p-3", used ? "border-2 border-p3" : "border-border")}>
+    <div className={cn("flex flex-col gap-3 rounded-xl border bg-raised p-3", used ? "border-2 border-p3" : "border-border")}>
       <p className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-primary uppercase">
         <Sparkles className="size-3.5" aria-hidden="true" />
         Proposed fix
@@ -192,7 +192,7 @@ export function FixChat({
   const canUse = ["reviewed", "needs_lead"].includes(ticket.pipeline_status) && ticket.status !== "closed";
   const stored = (id?: number | null) => {
     const run = ticket.agent_runs.find((r) => r.id === id);
-    return run ? <div className="overflow-hidden rounded-xl border border-border bg-card">{renderRun(run)}</div> : null;
+    return run ? <div className="overflow-hidden rounded-xl border border-border bg-raised">{renderRun(run)}</div> : null;
   };
 
   // Keep the newest message in view inside the box; the page itself does not move.
@@ -265,7 +265,7 @@ export function FixChat({
         <Badge variant="outline">AI suggestion, not from a runbook</Badge>
       </div>
 
-      <div ref={box} aria-live="polite" className="scroll-thin flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-3">
+      <div ref={box} aria-live="polite" className="scroll-thin flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain rounded-xl border border-border bg-raised p-3">
         {turns.length === 0 && !asking && (
           <div className="m-auto flex flex-col items-center gap-3 py-4 text-center">
             <Sparkles className="size-6 text-primary" aria-hidden="true" />
@@ -373,7 +373,7 @@ export function FixChat({
         <label htmlFor="fix-chat" className="sr-only">
           Message to the AI assistant
         </label>
-        <div className="flex items-end gap-2 rounded-xl border border-input bg-card p-1.5 focus-within:ring-2 focus-within:ring-ring">
+        <div className="flex items-end gap-2 rounded-xl border border-input bg-raised p-1.5 focus-within:ring-2 focus-within:ring-ring">
           <Textarea
             id="fix-chat"
             rows={2}

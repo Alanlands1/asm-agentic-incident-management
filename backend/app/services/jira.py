@@ -578,6 +578,16 @@ async def run_agents() -> None:
     await resolve_now()
 
 
+async def unchecked(db: AsyncSession) -> bool:
+    """An open ticket still waits for its first Data Quality check: a pass that failed (model down, key rejected) left
+    it behind, and no sync will queue it again."""
+    return await db.scalar(
+        select(Ticket.id)
+        .where(Ticket.pipeline_status == PipelineStatus.PENDING, Ticket.closed_at.is_(None), ~Ticket.agent_runs.any())
+        .limit(1)
+    ) is not None
+
+
 def start_agents() -> None:
     task = asyncio.create_task(run_agents())
     _background.add(task)
@@ -1056,7 +1066,8 @@ async def schedule_loop(session_factory) -> None:
         try:
             async with session_factory() as db:
                 run = await run_sync(db, "schedule")
-            if run.queued:
+                behind = await unchecked(db)
+            if run.queued or behind:
                 start_agents()
             if settings.SLA_AUTO_WARN and agent_writes():
                 async with session_factory() as db:

@@ -4,8 +4,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BookOpen, CheckCheck, CheckCircle2, ClipboardList, Database, FileBarChart, FileSearch, FileText, History, Layers, LayoutDashboard,
-  Library, ListChecks, MessageSquare, UserCheck, Plug, ShieldCheck, SlidersHorizontal, Ticket, TrendingUp, TriangleAlert, Users,
+  BookOpen, Bot, CheckCheck, Inbox, CheckCircle2, ChevronRight, ClipboardList, Database, FileBarChart, FileText, History, LayoutDashboard,
+  Library, ListChecks, Plug, Settings, ShieldCheck, SlidersHorizontal, SquareKanban, Ticket, TrendingUp, TriangleAlert, UserCheck, Users,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "cn";
@@ -14,92 +14,77 @@ import { REVIEW_EVENT } from "@/components/console/review-actions";
 import { SidebarFooter } from "@/components/console/sidebar-footer";
 import { pipelineService } from "@/services/pipeline-service";
 
+type Child = { label: string; href: string; match: (pathname: string) => boolean };
 type NavItem = {
   label: string;
   href: string;
-  step?: number;
   count?: number;
   match: (pathname: string) => boolean;
-  children?: { label: string; href: string }[];
+  /** A folded entry: a toggle that opens to these pages instead of a link. */
+  children?: Child[];
 };
 
+const page = (label: string, href: string, exact = false): NavItem => ({
+  label, href, match: exact ? (p) => p === href : (p) => p === href || p.startsWith(`${href}/`),
+});
+const fold = (label: string, href: string, children: NavItem[]): NavItem => ({
+  label, href, children, match: (p) => children.some((c) => c.match(p)),
+});
+
 // Its count is the live review queue, filled in by the sidebar.
-const REVIEW: NavItem = { label: "Review queue", href: "/review", match: (p) => p.startsWith("/review") };
+const REVIEW = page("Review queue", "/review");
 
-const INCIDENTS: NavItem = { label: "Incidents", href: "/incidents", match: (p) => p.startsWith("/incidents") };
-
-const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
-  {
-    label: "Overview",
-    items: [{ label: "Home", href: "/", match: (p) => p === "/" },
-      { label: "Lead desk", href: "/lead", match: (p) => p.startsWith("/lead") },
-      INCIDENTS,
-      { label: "Trends", href: "/trends", match: (p) => p.startsWith("/trends") },
-      { label: "Reports", href: "/reports", match: (p) => p.startsWith("/reports") },
-    ],
-  },
-  {
-    label: "Tickets",
-    items: [
-      { label: "All tickets", href: "/tickets", match: (p) => p.startsWith("/tickets") },
-      REVIEW,
-      {
-        label: "Rule builder",
-        href: "/dq-rules",
-        match: (p) => p.startsWith("/dq-rules"),
-        children: [
-          { label: "Rules", href: "/dq-rules" },
-          { label: "Runs", href: "/dq-rules/execute" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "Agents",
-    items: [
-      { label: "Data Quality", href: "/agents/data-quality", step: 1, match: (p) => p.startsWith("/agents/data-quality") },
-      { label: "Triage", href: "/agents/triage", step: 2, match: (p) => p.startsWith("/agents/triage") },
-      { label: "Resolution", href: "/agents/resolution", step: 3, match: (p) => p.startsWith("/agents/resolution") },
-      { label: "Closure Quality", href: "/agents/closure", step: 4, match: (p) => p.startsWith("/agents/closure") },
-      { label: "Knowledge Builder", href: "/agents/knowledge", step: 5, match: (p) => p.startsWith("/agents/knowledge") },
-    ],
-  },
-  {
-    label: "Settings",
-    items: [
-      { label: "Jira", href: "/settings/jira", match: (p) => p.startsWith("/settings/jira") },
-      { label: "Confluence", href: "/settings/confluence", match: (p) => p.startsWith("/settings/confluence") },
-      { label: "Reference data", href: "/settings/reference", match: (p) => p.startsWith("/settings/reference") },
-      { label: "Change history", href: "/settings/history", match: (p) => p.startsWith("/settings/history") },
-    ],
-  },
+const AGENTS = [
+  page("Data Quality", "/agents/data-quality"),
+  page("Rule builder", "/dq-rules"), // Data Quality's rules; its Rules and Runs pages link to each other
+  page("Triage", "/agents/triage"),
+  page("Resolution", "/agents/resolution"),
+  page("Closure Quality", "/agents/closure"),
+  page("Knowledge Builder", "/agents/knowledge"),
 ];
+const SETTINGS = [
+  page("Jira", "/settings/jira"),
+  page("Confluence", "/settings/confluence"),
+  page("Reference data", "/settings/reference"),
+  page("Change history", "/settings/history"),
+];
+const REPORTS = [page("Service reports", "/reports"), page("Trends", "/trends")];
+
+// The admin's menu, most urgent first: what is on fire, what waits for a person, who has what, then the ticket views,
+// then the folded reports and agents. Settings sits apart at the bottom.
+const ADMIN_MAIN: NavItem[] = [
+  page("Home", "/", true),
+  fold("Work queue", "/work", [page("Incidents", "/incidents"), REVIEW, page("Lead desk", "/lead")]),
+  page("Project board", "/board"),
+  page("All tickets", "/tickets"),
+  fold("Reports", "/reports", REPORTS),
+  fold("Agents", "/agents", AGENTS),
+];
+const ADMIN_BOTTOM: NavItem[] = [fold("Settings", "/settings", SETTINGS)];
 
 const ICONS: Record<string, LucideIcon> = {
-  "/": LayoutDashboard, "/incidents": TriangleAlert, "/trends": TrendingUp, "/reports": FileBarChart, "/tickets": Ticket, "/review": CheckCircle2,
-  "/dq-rules": ListChecks, "/agents/data-quality": ShieldCheck, "/agents/triage": SlidersHorizontal,
-  "/agents/resolution": BookOpen, "/agents/closure": CheckCheck, "/agents/knowledge": Library,"/settings/jira": Plug, "/settings/confluence": FileText,
+  "/": LayoutDashboard, "/incidents": TriangleAlert, "/trends": TrendingUp, "/reports": FileBarChart, "/tickets": Ticket, "/board": SquareKanban, "/review": CheckCircle2,
+  "/dq-rules": ListChecks, "/agents": Bot, "/work": Inbox, "/agents/data-quality": ShieldCheck, "/agents/triage": SlidersHorizontal,
+  "/agents/resolution": BookOpen, "/agents/closure": CheckCheck, "/agents/knowledge": Library, "/settings": Settings, "/settings/jira": Plug, "/settings/confluence": FileText,
   "/settings/reference": Database, "/settings/history": History, "/team": Users, "/my-tickets": ClipboardList, "/lead": UserCheck,
 };
 
-// Every item a persona's menu in lib/view-as.ts can name by href.
+// Every page a persona's menu in lib/view-as.ts can name by href.
 const ITEMS: NavItem[] = [
-  ...ADMIN_GROUPS.flatMap((g) => g.items),
-  { label: "Overview", href: "/team", match: (p) => p.startsWith("/team") },
-  { label: "My worklist", href: "/my-tickets", match: (p) => p.startsWith("/my-tickets") },
+  ...ADMIN_MAIN.flatMap((i) => i.children ?? [i]),
+  ...SETTINGS,
+  page("Overview", "/team"),
+  page("My worklist", "/my-tickets"),
 ];
 
-// Planned tools from the 19 Nov review, shown as "Soon" for the demo; they are not pages yet.
-const SOON: { label: string; Icon: LucideIcon }[] = [
-  { label: "Ask a question", Icon: MessageSquare },
-  { label: "Log analyzer", Icon: FileSearch },
-  { label: "Problem records", Icon: Layers },
-];
+// Which folded entries are open; kept across pages, since each page rebuilds the menu. The work queue starts open.
+const opened = new Set<string>(["/work"]);
 
 const itemBase =
-  "relative flex h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-sidebar-foreground transition-colors duration-[80ms] hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar focus-visible:outline-none";
+  "relative flex h-10 items-center gap-2.5 rounded-[10px] px-3 text-sm font-medium text-sidebar-foreground transition-colors duration-[80ms] hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar focus-visible:outline-none";
+// cn drops the idle text colour; the gradient covers the hover tint.
 const itemActive =
-  "bg-sidebar-accent font-semibold";
+  "gloss-primary font-semibold text-sidebar-primary-foreground";
 
 // Each page renders its own shell, so the menu is rebuilt on every page change: keep where it was scrolled to.
 let menuScroll = 0;
@@ -115,8 +100,87 @@ export function AppSidebar({ onNavigate, className }: AppSidebarProps) {
   const role = useViewAs();
   const roleInfo = ROLES.find((r) => r.value === role)!;
   const groups = roleInfo.nav
-    ? roleInfo.nav.map((g) => ({ label: g.label, items: g.items.map((href) => ITEMS.find((i) => i.href === href)!) }))
-    : ADMIN_GROUPS;
+    ? roleInfo.nav.map((g) => ({
+        label: g.label,
+        items: g.items.map((e) => {
+          const find = (href: string) => ITEMS.find((i) => i.href === href)!;
+          return typeof e === "string" ? find(e) : fold(e.fold, "/work", e.items.map(find));
+        }),
+      }))
+    : [{ label: "Pages", items: ADMIN_MAIN }];
+  const bottom = roleInfo.nav ? [] : ADMIN_BOTTOM;
+  const [, rerender] = useState(0);
+  const toggle = (href: string) => {
+    if (opened.has(href)) opened.delete(href);
+    else opened.add(href);
+    rerender((n) => n + 1);
+  };
+
+  const renderItem = (item: NavItem) => {
+    const active = item.match(pathname);
+    const Icon = ICONS[item.href];
+    const icon = Icon && <Icon className="size-4 shrink-0" aria-hidden="true" />;
+    if (item.children) {
+      const open = opened.has(item.href) || active;
+      return (
+        <li key={item.href}>
+          <button type="button" aria-expanded={open} onClick={() => toggle(item.href)} className={cn(itemBase, "w-full", active && "font-semibold")}>
+            <span className="flex min-w-0 flex-1 items-center gap-1.5">
+              {icon}
+              <span>{item.label}</span>
+            </span>
+            {!open && item.children.includes(REVIEW) && waiting !== undefined && (
+              <span className="min-w-6 rounded-[4px] bg-sidebar-primary px-1 py-px text-center text-xs font-semibold tabular-nums text-sidebar-primary-foreground">{waiting}</span>
+            )}
+            <ChevronRight className={cn("size-4 shrink-0 text-muted-foreground transition-transform duration-200", open && "rotate-90")} aria-hidden="true" />
+          </button>
+          {open && (
+            <ul className="mt-0.5 flex flex-col gap-0.5 border-l border-sidebar-border ml-5 pl-2">
+              {item.children.map((child) => {
+                const childActive = child.match(pathname);
+                return (
+                  <li key={child.href}>
+                    <Link
+                      href={child.href}
+                      onClick={onNavigate}
+                      aria-current={childActive ? "page" : undefined}
+                      className={cn(itemBase, "h-9", childActive && itemActive)}
+                    >
+                      <span className="flex-1">{child.label}</span>
+                      {child === REVIEW && waiting !== undefined && (
+                        <span className={cn("min-w-6 rounded-[4px] px-1 py-px text-center text-xs font-semibold tabular-nums text-sidebar-primary-foreground", childActive ? "bg-sidebar-primary-foreground/25" : "bg-sidebar-primary")}>{waiting}</span>
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </li>
+      );
+    }
+    const count = item === REVIEW ? waiting : item.count;
+    return (
+      <li key={item.href}>
+        <Link
+          href={item.href}
+          onClick={onNavigate}
+          aria-current={pathname === item.href ? "page" : undefined}
+          aria-label={item.label}
+          title={item.label}
+          className={cn(itemBase, active && itemActive)}
+        >
+          <span className="flex min-w-0 flex-1 items-center gap-1.5">
+            {icon}
+            <span>{item.label}</span>
+          </span>
+          {count !== undefined && (
+            <span className={cn("ml-auto min-w-6 rounded-[4px] px-1 py-px text-center text-xs font-semibold tabular-nums text-sidebar-primary-foreground", active ? "bg-sidebar-primary-foreground/25" : "bg-sidebar-primary")}>{count}</span>
+          )}
+        </Link>
+      </li>
+    );
+  };
 
   const list = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -136,78 +200,21 @@ export function AppSidebar({ onNavigate, className }: AppSidebarProps) {
   }, [pathname]);
 
   return (
-    <nav aria-label="Pages" className={cn("flex h-full flex-col gap-3 rounded-[20px] bg-sidebar p-3 text-sidebar-foreground", className)}>
+    <nav aria-label="Pages" className={cn("flex h-full flex-col gap-3 rounded-[24px] border border-white bg-sidebar p-3 text-sidebar-foreground shadow-panel dark:border-sidebar-border", className)}>
       {/* Only the items scroll; the footer below stays in view. */}
-      <div ref={list} onScroll={(e) => { menuScroll = e.currentTarget.scrollTop; }} className="-m-1 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-1 [scrollbar-color:rgb(255_255_255/0.35)_transparent] [scrollbar-width:thin]">
+      <div ref={list} onScroll={(e) => { menuScroll = e.currentTarget.scrollTop; }} className="-m-1 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-1 scroll-thin">
         {groups.map((group) => (
-          <div key={group.label} className="flex flex-col gap-1">
-            <p className="px-3 pb-1 pt-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-sidebar-foreground/75">{group.label}</p>
-            <ul className="flex flex-col gap-0.5">
-              {group.items.map((item) => {
-                const active = item.match(pathname);
-                const exact = pathname === item.href;
-                const count = item === REVIEW ? waiting : item.count;
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={onNavigate}
-                      aria-current={exact && !item.children ? "page" : undefined}
-                      aria-label={item.label}
-                      title={item.label}
-                      className={cn(itemBase, active && itemActive)}
-                    >
-                      <span className="flex min-w-0 flex-1 items-center gap-1.5">
-                        {ICONS[item.href] && (() => { const Icon = ICONS[item.href]; return <Icon className="size-4 shrink-0" aria-hidden="true" />; })()}
-                        <span>{item.label}</span>
-                      </span>
-                      {count !== undefined && (
-                        <span className="ml-auto min-w-6 rounded-full bg-sidebar-primary px-2 py-0.5 text-center text-xs font-bold tabular-nums text-sidebar-primary-foreground">{count}</span>
-                      )}
-                    </Link>
-                    {item.children && active && (
-                      <ul className="mt-0.5 flex flex-col gap-0.5 pl-6">
-                        {item.children.map((child) => {
-                          const childActive = pathname === child.href;
-                          return (
-                            <li key={child.href}>
-                              <Link
-                                href={child.href}
-                                onClick={onNavigate}
-                                aria-current={childActive ? "page" : undefined}
-                                className={cn(itemBase, childActive && "bg-sidebar-accent font-semibold")}
-                              >
-                                {child.label}
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-        <div className="flex flex-col gap-1">
-          <p className="px-3 pb-1 pt-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-sidebar-foreground/75">Tools</p>
-          <ul className="flex flex-col gap-0.5">
-            {SOON.map(({ label, Icon }) => (
-              <li key={label}>
-                <span aria-disabled="true" className={cn(itemBase, "cursor-default text-sidebar-foreground/70 hover:bg-transparent")}>
-                  <span className="flex min-w-0 flex-1 items-center gap-1.5">
-                    <Icon className="size-4 shrink-0" aria-hidden="true" />
-                    <span>{label}</span>
-                  </span>
-                  <span className="ml-auto rounded-full border border-sidebar-foreground/40 px-1.5 py-px font-mono text-[9.5px] tracking-[0.06em] uppercase">Soon</span>
-                </span>
-              </li>
-            ))}
+          <ul key={group.label} aria-label={group.label} className="flex flex-col gap-0.5">
+            {group.items.map(renderItem)}
           </ul>
-        </div>
+        ))}
       </div>
 
+      {bottom.length > 0 && (
+        <ul aria-label="Settings" className="flex shrink-0 flex-col gap-0.5 border-t border-sidebar-border pt-3">
+          {bottom.map(renderItem)}
+        </ul>
+      )}
       <SidebarFooter onNavigate={onNavigate} />
     </nav>
   );

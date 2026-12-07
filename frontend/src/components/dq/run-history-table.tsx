@@ -64,7 +64,7 @@ export function RunHistoryTable({
 
   if (runs.length === 0) {
     return (
-      <Card className="border-dashed px-4 py-8 text-center text-muted-foreground">
+      <Card className="border border-dashed border-border-strong px-4 py-8 text-center text-muted-foreground">
         No DQ runs yet. Trigger a run above to test the enabled rules.
       </Card>
     );
