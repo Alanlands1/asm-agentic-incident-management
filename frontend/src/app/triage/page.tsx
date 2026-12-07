@@ -78,7 +78,7 @@ const SLA_MATRIX = [
 ];
 
 const SELECT_CLASS =
-  "h-8 w-full rounded-lg border border-input bg-background px-2.5 text-[13px] text-foreground outline-none transition-colors duration-[80ms] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "h-8 w-full rounded-lg bg-raised shadow-raised px-2.5 text-[13px] text-foreground outline-none transition-colors duration-[80ms] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 /** Priority chip for a level 1-5. P5 has no chip of its own, so it shares the quiet P4 style. */
 function PriorityChip({ level }: { level: number }) {

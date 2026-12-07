@@ -27,7 +27,7 @@ const tabsListVariants = cva(
         // Page sections: an underline that slides to the active tab (see TabsIndicator).
         line: "w-full flex-wrap gap-1 border-b border-border",
         // A small view switch inside a card.
-        pill: "h-8 w-fit gap-0.5 rounded-lg bg-muted p-[3px]",
+        pill: "h-8 w-fit gap-0.5 p-[3px]",
       },
     },
     defaultVariants: {
@@ -75,7 +75,7 @@ function TabsIndicator({ className, ...props }: TabsPrimitive.Indicator.Props) {
       className={cn(
         "absolute left-(--active-tab-left) w-(--active-tab-width) transition-[left,width,top] duration-200 ease-out motion-reduce:transition-none",
         "group-data-[variant=line]/tabs-list:bottom-[calc(var(--active-tab-bottom)-1px)] group-data-[variant=line]/tabs-list:h-0.5 group-data-[variant=line]/tabs-list:rounded-full group-data-[variant=line]/tabs-list:bg-primary",
-        "group-data-[variant=pill]/tabs-list:top-(--active-tab-top) group-data-[variant=pill]/tabs-list:h-(--active-tab-height) group-data-[variant=pill]/tabs-list:rounded-md group-data-[variant=pill]/tabs-list:border group-data-[variant=pill]/tabs-list:border-border-strong group-data-[variant=pill]/tabs-list:bg-background",
+        "group-data-[variant=pill]/tabs-list:top-(--active-tab-top) group-data-[variant=pill]/tabs-list:h-(--active-tab-height) group-data-[variant=pill]/tabs-list:rounded-lg group-data-[variant=pill]/tabs-list:bg-raised group-data-[variant=pill]/tabs-list:shadow-raised group-data-[variant=pill]/tabs-list:duration-300 group-data-[variant=pill]/tabs-list:ease-[cubic-bezier(0.4,0,0.2,1)]",
         className
       )}
       {...props}

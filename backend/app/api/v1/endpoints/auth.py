@@ -88,6 +88,8 @@ async def atlassian_start() -> RedirectResponse:
     return response
 
 
+# The Atlassian app is registered with the short address; both lead here.
+@router.get("/callback", include_in_schema=False, status_code=307)
 @router.get("/atlassian/callback", summary="Sign in with Atlassian: back from Atlassian", status_code=307)
 async def atlassian_callback(
     code: str | None = None, state: str | None = None, ams_oauth_state: str | None = Cookie(None),

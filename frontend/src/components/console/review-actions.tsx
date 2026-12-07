@@ -21,7 +21,7 @@ import { REASON_CODES, ReviewInput } from "@/types/pipeline";
 export const REVIEW_EVENT = "ams-review";
 
 const SELECT =
-  "h-8 w-full rounded-lg border border-input bg-background px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "h-8 w-full rounded-lg bg-raised shadow-raised px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 /** Agree with the recommended priority, or change it with a reason. Only for tickets waiting for an engineer. */
 export function ReviewActions({ ticketId, recommended, onDone }: { ticketId: string; recommended: number; onDone: () => void }) {

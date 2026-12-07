@@ -25,7 +25,7 @@ const PERIODS: { value: Period; label: string; versus: string }[] = [
   { value: "12m", label: "Last 12 months", versus: "the 12 months before" },
 ];
 const SELECT =
-  "h-8 rounded-lg border border-input bg-card px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "h-8 rounded-lg bg-raised shadow-raised px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const AGENT_NAMES: Record<string, string> = {
   data_quality: "Data Quality",
   triage: "Triage",
@@ -241,7 +241,7 @@ function Details({ start, end }: { start: string; end: string }) {
   }, [open, days]);
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
-      <CollapsibleTrigger className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-dashed border-border-strong px-4 py-2 text-left hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+      <CollapsibleTrigger className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-dashed border-border-strong px-4 py-2 text-left hover:bg-raised focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
         <span className="flex-1 text-[13px] font-semibold">Detailed data</span>
         <span className="text-xs text-muted-foreground">Agent performance, outcomes and engineers, with CSV</span>
         <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden="true" />

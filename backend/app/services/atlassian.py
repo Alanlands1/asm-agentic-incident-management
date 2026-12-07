@@ -28,6 +28,8 @@ def client() -> httpx.AsyncClient:
         auth=(settings.ATLASSIAN_EMAIL, settings.ATLASSIAN_API_TOKEN.get_secret_value()),
         headers={"Accept": "application/json"},
         timeout=30,  # DNS alone can take 5s on some networks
+        # IPv4 only: on a network whose IPv6 route to Atlassian hangs, the connection timed out before IPv4 was tried
+        transport=httpx.AsyncHTTPTransport(local_address="0.0.0.0"),
     )
 
 

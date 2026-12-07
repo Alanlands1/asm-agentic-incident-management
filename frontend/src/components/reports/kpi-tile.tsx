@@ -4,9 +4,10 @@ import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 import { Line, LineChart, ResponsiveContainer } from "recharts";
 import { Card } from "@/components/ui/card";
 import { cn } from "cn";
+import { deltaChip } from "@/components/console/delta-chip";
 
 /**
- * A headline number: the value, its change against the previous period (green when the change is good, crimson when it
+ * A headline number: the value, its change against the previous period (a chip: green when the change is good, crimson when it
  * is bad, with an arrow and words, never colour alone), and a 6-month sparkline in grey with this month in the accent.
  */
 export function KpiTile({
@@ -32,9 +33,9 @@ export function KpiTile({
   const points = (trend ?? []).map((v, i) => ({ i, v }));
   return (
     <Card size="sm" className="min-h-36 gap-1.5 p-4">
-      <span className="font-mono text-[10.5px] font-medium tracking-[0.08em] text-muted-foreground uppercase">{label}</span>
+      <span className="text-[13px] text-muted-foreground">{label}</span>
       <div className="flex items-end justify-between gap-2">
-        <span className="text-[32px] leading-none font-semibold whitespace-nowrap">{value}</span>
+        <span className="text-[26px] leading-none font-medium whitespace-nowrap tabular-nums">{value}</span>
         {points.length > 1 && (
           <div className="h-9 w-24" aria-hidden="true">
             <ResponsiveContainer width="100%" height="100%">
@@ -60,9 +61,10 @@ export function KpiTile({
       </div>
       {detail && <div className="text-xs text-muted-foreground">{detail}</div>}
       {delta && (
-        <span className={cn("mt-auto inline-flex items-center gap-1 text-xs font-medium", good === true ? "text-[var(--viz-good)]" : good === false ? "text-[var(--viz-bad)]" : "text-muted-foreground")}>
+        // The "vs" words hang off the chip's right edge: they belong to the change, but sit outside the coloured chip.
+        <span className={cn(deltaChip(good), "relative mt-auto w-fit", good === true ? "text-[var(--viz-good)]" : good === false && "text-[var(--viz-bad)]")}>
           <Arrow className="size-3.5" aria-hidden="true" />
-          {delta.text} <span className="font-normal text-muted-foreground">vs {delta.versus}</span>
+          {delta.text} <span className="absolute left-full ml-1.5 font-normal text-muted-foreground">vs {delta.versus}</span>
         </span>
       )}
     </Card>

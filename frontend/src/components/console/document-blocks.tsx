@@ -16,7 +16,7 @@ const isObj = (v: Json): v is Obj => typeof v === "object" && v !== null && !Arr
 const isScalar = (v: Json) => !isObj(v) && !Array.isArray(v);
 
 const selectClass =
-  "h-8 rounded-lg border border-input bg-background px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "h-8 rounded-lg bg-raised shadow-raised px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 type Kind = "scalar" | "list-scalar" | "list-object" | "map-scalar" | "map-list" | "map-object" | "object";
 
@@ -68,7 +68,7 @@ export function DocumentBlocks({ doc, value, onChange }: { doc: string; value: J
       {Object.entries(value).map(([key, v]) => {
         const hint = hintFor(doc, [key]);
         return (
-          <section key={key} className="rounded-[14px] border border-border bg-card">
+          <section key={key} className="rounded-[14px] border border-border bg-raised">
             <div className="flex flex-col gap-0.5 border-b border-border px-4 py-3">
               <h3 className="text-sm font-semibold">{hint.label ?? humanize(key)}</h3>
               {hint.help && <p className="text-xs text-muted-foreground">{hint.help}</p>}

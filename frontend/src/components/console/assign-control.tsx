@@ -8,7 +8,7 @@ import { pipelineService } from "@/services/pipeline-service";
 import { cn } from "cn";
 
 export const SELECT =
-  "h-8 max-w-44 rounded-lg border border-input bg-background px-2 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60";
+  "h-8 max-w-44 rounded-lg bg-raised shadow-raised px-2 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60";
 
 // One read of the engineers for every control on the page.
 type Roster = Awaited<ReturnType<typeof pipelineService.roster>>;

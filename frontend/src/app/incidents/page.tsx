@@ -403,11 +403,11 @@ export default function IncidentsPage() {
                     keep-motion: the user asked for this motion to play even with reduce motion on (see globals.css) */}
                 {tickets > 1 && (
                   <>
-                    <Card aria-hidden="true" className="absolute inset-0 origin-bottom-left translate-x-2 translate-y-2 transition-[translate,rotate,border-color] delay-75 duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-4 group-hover:translate-y-2.5 group-hover:rotate-3 group-hover:border-primary/60" />
-                    <Card aria-hidden="true" className="absolute inset-0 origin-bottom-left translate-x-1 translate-y-1 transition-[translate,rotate,border-color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-2 group-hover:translate-y-1.5 group-hover:rotate-[1.5deg] group-hover:border-primary/60" />
+                    <Card aria-hidden="true" className="absolute inset-0 origin-bottom-left translate-x-2 translate-y-2 transition-[translate,rotate,border-color] delay-75 duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-4 group-hover:translate-y-2.5 group-hover:rotate-3 border border-transparent group-hover:border-primary/60" />
+                    <Card aria-hidden="true" className="absolute inset-0 origin-bottom-left translate-x-1 translate-y-1 transition-[translate,rotate,border-color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-2 group-hover:translate-y-1.5 group-hover:rotate-[1.5deg] border border-transparent group-hover:border-primary/60" />
                   </>
                 )}
-                <Card size="sm" className="relative min-w-0 flex-1 gap-2 px-3 transition-[border-color,box-shadow] duration-300 group-hover:border-primary/60 group-hover:shadow-[0_14px_30px_rgba(25,29,56,0.16)]">
+                <Card size="sm" className="relative min-w-0 flex-1 gap-2 px-3 transition-[border-color,box-shadow] duration-300 border border-transparent group-hover:border-primary/60 group-hover:shadow-[0_14px_30px_rgba(25,29,56,0.16)]">
                   <div className="flex min-w-0 flex-col gap-1">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
                       <PriorityChip priority={`${i.priority}`} />

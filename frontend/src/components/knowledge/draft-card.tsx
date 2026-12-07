@@ -22,7 +22,7 @@ import { Download, ExternalLink, Upload } from "lucide-react";
 
 const GAP = /(\[expert to add\b[^\]]*\])/i; // what the backend refuses to approve
 const SELECT =
-  "h-8 w-full rounded-lg border border-input bg-background px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "h-8 w-full rounded-lg bg-raised shadow-raised px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const fields = (d: KBDraft): DraftFields => ({
   title: d.title, symptoms: d.symptoms, root_cause: d.root_cause, resolution_steps: d.resolution_steps, escalation: d.escalation,

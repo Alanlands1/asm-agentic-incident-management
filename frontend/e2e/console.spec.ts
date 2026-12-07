@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Every page in the admin menu, and the ticket page of the seeded ticket.
 const PAGES = [
-  "/", "/lead", "/team", "/my-tickets", "/incidents", "/trends", "/reports", "/tickets", "/review", "/dq-rules", "/dq-rules/execute",
+  "/", "/lead", "/team", "/my-tickets", "/incidents", "/trends", "/reports", "/tickets", "/board", "/review", "/dq-rules", "/dq-rules/execute",
   "/agents/data-quality", "/agents/triage", "/agents/resolution", "/agents/closure", "/agents/knowledge",
   "/settings/jira", "/settings/confluence", "/settings/reference", "/settings/history", "/tickets/AMS-1209",
 ];
@@ -43,12 +43,12 @@ test.describe("sign-in", () => {
     await page.goto("/");
     await page.getByLabel("View as").selectOption({ label: "E2E Engineer · Engineer" });
     await expect(page).toHaveURL(/\/team$/); // the engineer's home and menu
-    await expect(page.getByRole("link", { name: "Reports" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Reports" })).toHaveCount(0);
     await page.reload(); // the choice stays
     await expect(page.getByLabel("View as")).toHaveValue("engineer@e2e.test");
     await page.getByLabel("View as").selectOption({ label: "Myself (E2E Admin)" });
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole("link", { name: "Reports" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Reports" })).toBeVisible();
   });
 });
 
@@ -136,7 +136,7 @@ test.describe("reports", () => {
     await signIn(page, "lead");
     await page.goto("/reports");
     await expect(page).toHaveURL(/\/lead$/); // a page outside the lead's menu sends them home
-    await expect(page.getByRole("link", { name: "Reports" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Reports" })).toHaveCount(0);
   });
 });
 

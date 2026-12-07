@@ -88,7 +88,8 @@ async def test_sync_creates_then_updates(client, fake_jira):
     assert fake_jira["agents"] == 1  # only the open ticket goes to the agents, closed one is history
     second = (await client.post("/api/v1/jira/sync")).json()
     assert (second["created"], second["updated"], second["queued"]) == (0, 2, 0)
-    assert fake_jira["agents"] == 1 and fake_jira["search"] == [None, None]  # manual syncs pull everything
+    # The fake agents check nothing, so the open ticket still waits for its first check and the next sync sends it again.
+    assert fake_jira["agents"] == 2 and fake_jira["search"] == [None, None]  # manual syncs pull everything
     history = (await client.get("/api/v1/jira/syncs")).json()
     assert [h["id"] for h in history] == [second["id"], first["id"]]
     ticket = (await client.get("/api/v1/servicenow/tickets/AMS-7")).json()

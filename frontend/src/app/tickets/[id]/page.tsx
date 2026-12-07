@@ -542,7 +542,7 @@ function Fold({ title, children }: { title: string; children: React.ReactNode })
   const [open, setOpen] = useState(false);
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
-      <CollapsibleTrigger className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-dashed border-border-strong px-4 py-2 text-left hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+      <CollapsibleTrigger className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-dashed border-border-strong px-4 py-2 text-left hover:bg-raised focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
         <span className="flex-1 text-[13px] font-semibold">{title}</span>
         <span className="text-[13px] font-semibold text-primary">{open ? "Hide" : "Show"}</span>
         <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden="true" />
@@ -1850,7 +1850,7 @@ function Ticket() {
 
               {cardsDone.length > 0 && (
                 <Collapsible open={doneOpen || closed} onOpenChange={setDoneOpen}>
-                  <CollapsibleTrigger className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-dashed border-border-strong px-4 py-2 text-left hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+                  <CollapsibleTrigger className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-dashed border-border-strong px-4 py-2 text-left hover:bg-raised focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
                     <StateDot state="done" />
                     <span className="flex-1 text-[13px] font-semibold">Done · {cardsDone.length}</span>
                     <span className="text-[13px] font-semibold text-primary">{doneOpen || closed ? "Hide" : "Show"}</span>

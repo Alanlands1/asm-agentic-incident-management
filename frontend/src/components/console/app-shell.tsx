@@ -47,15 +47,15 @@ export function AppShell({ children, className }: { children: React.ReactNode; c
       <header
         className={cn(
           // Sticky only from md up: on a phone the bar wraps to three rows and would cover the page.
-          "top-0 z-20 flex flex-wrap md:sticky items-center justify-between gap-3 border-b border-transparent bg-background px-4 py-3 transition-[border-color,box-shadow] duration-150 md:px-8",
-          scrolled && "border-border shadow-[0_4px_12px_rgba(25,29,56,0.06)]"
+          "top-0 z-20 flex flex-wrap md:sticky items-center justify-between gap-3 border-b border-transparent bg-background px-4 py-3 transition-[border-color] duration-150 md:px-8",
+          scrolled && "border-border"
         )}
       >
         <div className="flex items-center gap-2.5">
           <Button variant="ghost" size="icon-lg" className="md:hidden" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
             <Menu />
           </Button>
-          <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-[10px] bg-primary text-sm font-bold text-primary-foreground">A</span>
+          <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-[10px] gloss-primary text-sm font-bold">A</span>
           <span className="font-serif text-2xl font-semibold leading-none">AMS Console</span>
         </div>
         <div className="flex items-center gap-2">
@@ -77,7 +77,7 @@ export function AppShell({ children, className }: { children: React.ReactNode; c
       </Dialog>
 
       <div className="flex items-start gap-5 px-4 pb-8 md:px-8">
-        <aside className="sticky top-[76px] hidden h-[calc(100vh-92px)] w-[216px] shrink-0 rounded-[20px] md:block">
+        <aside className="sticky top-[76px] hidden h-[calc(100vh-92px)] w-[216px] shrink-0 rounded-[24px] md:block">
           <AppSidebar />
         </aside>
         <main className={cn("flex min-w-0 max-w-[1440px] flex-1 flex-col gap-5", className)}>

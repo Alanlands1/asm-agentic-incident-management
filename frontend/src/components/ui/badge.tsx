@@ -8,10 +8,10 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-border-strong text-foreground [a]:hover:bg-accent",
-        secondary: "bg-muted text-foreground [a]:hover:bg-selected",
-        destructive: "border-critical/50 text-critical [a]:hover:bg-accent",
-        outline: "border-border-strong text-foreground [a]:hover:bg-accent",
+        default: "rounded-[6px] bg-raised text-foreground shadow-raised [a]:hover:bg-accent",
+        secondary: "rounded-[6px] bg-muted text-foreground [a]:hover:bg-selected",
+        destructive: "rounded-[6px] border-critical/50 text-critical [a]:hover:bg-accent",
+        outline: "rounded-[6px] bg-raised text-foreground shadow-raised [a]:hover:bg-accent",
         ghost: "text-muted-foreground hover:bg-accent",
         link: "text-critical underline-offset-4 hover:underline",
         p1: "min-w-11 h-[26px] px-2 font-sans font-semibold tabular-nums border-primary bg-primary text-primary-foreground",

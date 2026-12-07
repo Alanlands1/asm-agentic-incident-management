@@ -27,7 +27,7 @@ import { Attention } from "@/types/incident";
 import { cn } from "cn";
 
 const SELECT =
-  "h-8 w-full rounded-lg border border-input bg-background px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "h-8 w-full rounded-lg bg-raised shadow-raised px-2.5 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 // The cards in priority groups, as on the design canvas.
 const SECTIONS: { title: string; has: (t: BoardTicket) => boolean }[] = [
   { title: "P1 and P2", has: (t) => t.priority !== null && t.priority <= 2 },
@@ -42,11 +42,11 @@ export const atRisk = (t: BoardTicket) => t.sla_state === "breach_likely" || t.s
 const never = () => () => {};
 const thisMinute = () => Math.floor(Date.now() / 60000) * 60000;
 
-const STACK = "absolute inset-0 origin-bottom-left transition-[translate,rotate,border-color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:border-primary/60";
+const STACK = "absolute inset-0 origin-bottom-left transition-[translate,rotate,border-color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] border border-transparent group-hover:border-primary/60";
 
 /** One ticket as a card: id and priority, the summary, application, its work status, age and engineer.
  *  With `stack` it stands for that many tickets of one storm: two card edges behind it show the pile and fan out on hover. */
-function TicketCard({ ticket, now, stack = 1 }: { ticket: BoardTicket; now: number | null; stack?: number }) {
+export function TicketCard({ ticket, now, stack = 1 }: { ticket: BoardTicket; now: number | null; stack?: number }) {
   const age = now === null ? null : ageOf(ticket, now);
   return (
     <Link href={ticketHref(ticket)} className={cn(stack > 1 && "relative mr-2 mb-2", "keep-motion group block rounded-[20px] transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none")}>
@@ -56,7 +56,7 @@ function TicketCard({ ticket, now, stack = 1 }: { ticket: BoardTicket; now: numb
           <Card aria-hidden="true" className={cn(STACK, "translate-x-1 translate-y-1 group-hover:translate-x-2 group-hover:translate-y-1.5 group-hover:rotate-[1.5deg]")} />
         </>
       )}
-      <Card className={cn("relative h-full gap-2 px-4 py-3 transition-[color,background-color,border-color,box-shadow] duration-300 group-hover:border-primary/60 group-hover:bg-muted/40 group-hover:shadow-[0_14px_30px_rgba(25,29,56,0.16)]", ticket.priority === 1 && "border-2 border-primary bg-selected/50")}>
+      <Card className={cn("relative h-full gap-2 px-4 py-3 transition-[color,background-color,border-color,box-shadow] duration-300 border border-transparent group-hover:border-primary/60 group-hover:bg-muted/40 group-hover:shadow-[0_14px_30px_rgba(25,29,56,0.16)]", ticket.priority === 1 && "border-2 border-primary bg-selected/50")}>
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono text-xs text-muted-foreground">{ticket.id}</span>
           {stack > 1 && (

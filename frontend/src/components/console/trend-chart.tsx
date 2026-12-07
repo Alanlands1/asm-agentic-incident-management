@@ -56,25 +56,28 @@ export function TrendChart({ days, series }: { days: string[]; series: [string, 
           </div>
           <ul role="list" className="relative flex h-full">
             {days.map((day, i) => {
-              const last = series.findLastIndex(([, values]) => values[i] > 0);
               return (
                 <li
                   key={day}
                   tabIndex={0}
                   aria-label={`${dayLabel(day, true)}: ${series.map(([label, values]) => `${label} ${values[i].toLocaleString()}`).join(", ")}`}
-                  className="group relative flex h-full min-w-0 flex-1 justify-center outline-none hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  className="group relative flex h-full min-w-0 flex-1 justify-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 >
-                  <span className="flex h-full w-full max-w-6 flex-col-reverse gap-0.5 px-px" aria-hidden="true">
-                    {series.map(
-                      ([label, values], s) =>
-                        values[i] > 0 && (
-                          <span
-                            key={label}
-                            className={cn("min-h-0.5", FILLS[s], s === last && "rounded-t-[4px]")}
-                            style={{ height: `${(values[i] / top) * 100}%` }}
-                          />
-                        ),
-                    )}
+                  <span
+                    className="h-full w-full max-w-6 overflow-hidden rounded-[10px] bg-muted outline-border-strong group-hover:outline group-focus-visible:outline"
+                    aria-hidden="true"
+                  >
+                    <span
+                      className="bar-rise flex h-full origin-bottom flex-col-reverse gap-0.5 overflow-hidden rounded-[10px] transition-[filter] duration-150 group-hover:brightness-90 group-focus-visible:brightness-90"
+                      style={{ animationDelay: `${Math.min(i * 20, 400)}ms` }}
+                    >
+                      {series.map(
+                        ([label, values], s) =>
+                          values[i] > 0 && (
+                            <span key={label} className={cn("min-h-0.5 shrink-0", FILLS[s])} style={{ height: `${(values[i] / top) * 100}%` }} />
+                          ),
+                      )}
+                    </span>
                   </span>
                   <span
                     className={cn(
