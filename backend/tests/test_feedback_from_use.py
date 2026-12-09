@@ -25,7 +25,7 @@ def test_agreeing_or_changing_the_priority_rates_triage(db):  # noqa: F811
 def test_the_agents_approving_their_own_priority_is_no_feedback(db):  # noqa: F811
     db.add(AgentRun(ticket_id="AMS-1209", agent="triage", verdict="P3", output={"priority": 3}))
     db.flush()
-    review(db, db.get(Ticket, "AMS-1209"), "accepted", "AMS agents (auto)")
+    review(db, db.get(Ticket, "AMS-1209"), "accepted", "AOC agents (auto)")
     assert _ratings(db, "triage") == []
 
 

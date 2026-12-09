@@ -1241,7 +1241,7 @@ function Ticket() {
   const wrongBefore = fixRuns.slice(0, -1).filter((r) => answerOf(r)?.action === "wrong").length;
   const asking = !closed && (fixing || needsLead) && fixRun !== undefined; // waiting for the engineer's answer
   // A person reviews only a priority Triage lowered; the rest is approved by the agents.
-  const autoApproved = decided?.reviewer === "AMS agents (auto)";
+  const autoApproved = decided?.reviewer === "AOC agents (auto)";
   const lowered = recommended !== null && ticket?.reported_priority != null && recommended > ticket.reported_priority;
   const FIX_WORDS: Record<Outcome, string> = { worked: "Fix confirmed", partly: "Resolved with changes", wrong: "Not resolved" };
   const fixStep = (): Partial<FlowStep> =>

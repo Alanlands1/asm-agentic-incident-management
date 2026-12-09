@@ -61,8 +61,8 @@ function LoginForm() {
       <Card className="grid w-full max-w-3xl gap-0 overflow-hidden p-0 md:grid-cols-2">
         <div className="hidden flex-col justify-between gap-8 bg-primary p-8 text-primary-foreground md:flex">
           <div className="flex flex-col gap-2">
-            <span className="font-serif text-3xl font-semibold leading-none">AMS Console</span>
-            <span className="text-[13px] opacity-90">Incident quality, triage and resolution in one place.</span>
+            <span className="font-serif text-3xl font-semibold leading-tight">AI-Powered Autonomous Operations Center (AOC)</span>
+            <span className="text-[13px] opacity-90">Agentic command center for intelligent triage, guided resolution, operational visibility and governed automation.</span>
           </div>
           <AgentHub />
         </div>

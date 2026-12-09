@@ -1,6 +1,6 @@
-# AMS Console: the script, story style
+# AOC: the script, story style
 
-Spoken script for `ams-console-deck.html`, written in the style of a narrated explainer: a cold open, one question held back for the end, short chapters, and a turn ("except...") in each one. About 9 minutes at a normal pace.
+Spoken script for `aoc-deck.html`, written in the style of a narrated explainer: a cold open, one question held back for the end, short chapters, and a turn ("except...") in each one. About 9 minutes at a normal pace.
 
 - **[Slide N]** is when to move to that slide. **[click]** is one build on the slide.
 - **[CUT: ...]** is a short clip or quote to record with a real person. Each is optional; the script reads fine without them.

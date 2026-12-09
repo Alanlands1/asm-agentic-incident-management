@@ -137,7 +137,7 @@ export default function TriagePage() {
       setSimulatedResult({
         normalized: "3 - Moderate",
         action: "Standard Operating Alignment",
-        justification: "Aligned with AMS Runbook standard business impact taxonomy.",
+        justification: "Aligned with AOC Runbook standard business impact taxonomy.",
         sla: "Resolution Target: 24 Hours",
       });
     }

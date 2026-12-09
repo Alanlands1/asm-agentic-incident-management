@@ -300,7 +300,7 @@ async def test_system_comments_are_formatted_by_tone(monkeypatch):
 
     monkeypatch.setattr(jira.settings, "JIRA_WRITE_BACK", True)
     monkeypatch.setattr(jira.atlassian, "call", call)
-    text = ("AMS agents · Suggested fix\nLikely cause: a locked table\nSteps:\n1. Stop the job\n"
+    text = ("AOC agents · Suggested fix\nLikely cause: a locked table\nSteps:\n1. Stop the job\n"
             "2. Run `ams agree`\n- [KB-1 — Runbook](https://wiki.test/p/1)")
     await jira.post_comment("AMS-1", text, c=object(), tone="success")
     (panel,) = sent["body"]["content"]
@@ -321,7 +321,7 @@ def test_a_done_issue_brings_its_close_notes():
 
     issue = {"key": "AMS-1", "fields": {"summary": "s", "status": {"statusCategory": {"key": "done"}}, "comment": {"comments": [
         note("Cause: the cache was stale. Fix: cleared it. Checked: the report refreshed."),
-        note("AMS agents · Suggested fix"), note("ams")]}}}
+        note("AOC agents · Suggested fix"), note("ams")]}}}
     assert jira.map_ticket(issue, None)["resolution_notes"].startswith("Cause: the cache was stale.")  # not the system's
     issue["fields"]["status"]["statusCategory"]["key"] = "indeterminate"
     assert jira.map_ticket(issue, None)["resolution_notes"] is None  # an open issue has no close notes yet

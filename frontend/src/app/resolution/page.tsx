@@ -255,7 +255,7 @@ export default function ResolutionPage() {
         <Card className="gap-1 px-4">
           <h2 className="text-sm font-semibold">Resolution output</h2>
           <p className="text-body">
-            Synthesizes root causes, exact CLI / Admin console remediation steps, and safe rollback verification for AMS support engineers.
+            Synthesizes root causes, exact CLI / Admin console remediation steps, and safe rollback verification for support engineers.
           </p>
         </Card>
       </div>

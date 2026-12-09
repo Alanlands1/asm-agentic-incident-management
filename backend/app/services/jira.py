@@ -642,8 +642,8 @@ def start_knowledge() -> None:
     task.add_done_callback(_background.discard)
 
 
-SLA_BOT = "AMS system (SLA warning)"
-STAKEHOLDER_BOT = "AMS system (stakeholder update)"  # who sent a first message the system sent by itself
+SLA_BOT = "AOC system (SLA warning)"
+STAKEHOLDER_BOT = "AOC system (stakeholder update)"  # who sent a first message the system sent by itself
 UPDATE = "Stakeholder update · "  # how the comment starts (its heading), so a sync does not read it as a person's
 
 
@@ -734,10 +734,10 @@ async def send_stakeholder_updates(db: AsyncSession) -> int:
 
 
 COMMAND = re.compile(r"/?ams\s*(dq|triage|agree)?")  # the whole comment: "/ams", "/ams dq", "ams triage", "/ams agree"
-COMMAND_BOT = "AMS system (asked in Jira)"
-AGENTS_BOT = "AMS agents"  # author of the stored copy of what announce wrote on the issue
-SAID = "AMS agents · "  # how every answer starts (its heading); a command with an answer after it is not answered again
-EARLIER = ("AMS agents on ", "Automatic SLA warning")  # how the system's comments started before
+COMMAND_BOT = "AOC system (asked in Jira)"
+AGENTS_BOT = "AOC agents"  # author of the stored copy of what announce wrote on the issue
+SAID = "AOC agents · "  # how every answer starts (its heading); a command with an answer after it is not answered again
+EARLIER = ("AMS agents · ", "AMS agents on ", "Automatic SLA warning")  # how the system's comments started before
 SYSTEM = (SAID, "SLA warning · ", "SLA breached · ", UPDATE, *EARLIER)  # how every comment the system writes on an issue starts
 
 
@@ -843,7 +843,7 @@ async def _asked(c: Any, key: str) -> tuple[str | None, str] | None:
     data = await atlassian.call(c, "GET", f"/rest/api/3/issue/{key}/comment", params=newest)
     for comment in data["comments"]:
         text = adf_text(comment["body"]).strip()
-        if text.startswith((SAID, EARLIER[0])):
+        if text.startswith((SAID, *EARLIER[:2])):
             return None
         if _to_agents(text):
             asked = COMMAND.fullmatch(text.lower())

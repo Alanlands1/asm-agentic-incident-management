@@ -12,8 +12,8 @@ const serif = Cormorant_Garamond({ subsets: ["latin"], weight: "600", variable: 
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "AMS Agentic Incident Management",
-  description: "Enterprise multi-agent operations platform for ServiceNow incident quality, triage, and resolution.",
+  title: "AI-Powered Autonomous Operations Center (AOC)",
+  description: "Agentic command center for intelligent triage, guided resolution, operational visibility and governed automation.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

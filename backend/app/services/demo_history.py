@@ -32,7 +32,7 @@ ISSUES = {
     "StockSense": ["Scanner not posting goods receipt", "Label printer offline", "Stock count mismatch"],
     "InsightBI": ["Dashboard not refreshing", "Report shows yesterday's data", "Export to Excel times out"],
 }
-AGENT_REVIEWER = "AMS agents (auto)"
+AGENT_REVIEWER = "AOC agents (auto)"
 
 
 def _pick(rng: random.Random, weights: dict):

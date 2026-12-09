@@ -22,7 +22,7 @@ from app.services.triage.storms import detect_storms
 logger = logging.getLogger("app.triage")
 
 AGENT = "triage"
-AUTO_REVIEWER = "AMS agents (auto)"  # who approved a recommendation no person had to look at
+AUTO_REVIEWER = "AOC agents (auto)"  # who approved a recommendation no person had to look at
 
 
 @dataclass

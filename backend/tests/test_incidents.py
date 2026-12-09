@@ -247,7 +247,7 @@ async def test_a_command_written_in_jira_is_answered_once(client, fake_jira, mon
         assert await jira.answer_commands(s) == 1 and ran == [1]
         assert await jira.answer_commands(s) == 0  # the answer is on the issue
     answer = jira.adf_text(comments["AMS-8"][0]["body"])
-    assert answer.startswith("AMS agents · Working on it\nData Quality: not run")
+    assert answer.startswith("AOC agents · Working on it\nData Quality: not run")
     assert "Why: has not checked this ticket yet." in answer and "Triage" not in answer  # "/ams dq" asks for one agent
 
     sent = await client.post("/api/v1/tickets/AMS-8/agent-summary", json={"author_email": "Alan Lands"})  # the button
@@ -339,7 +339,7 @@ async def test_agree_and_an_unknown_command_in_jira(client, fake_jira, monkeypat
     assert (ticket["pipeline_status"], decided["action"], decided["final_priority"], decided["reviewer"]) == (
         "reviewed", "accepted", 1, "Lena Lead")
     answer = jira.adf_text(comments[0]["body"])
-    assert answer.startswith("AMS agents · Priority set to Highest\nThe priority is decided")
+    assert answer.startswith("AOC agents · Priority set to Highest\nThe priority is decided")
     assert "Accepted by: Lena Lead (was High)" in answer
 
     comments.insert(0, {"body": _doc("/ams help")})
@@ -374,7 +374,7 @@ async def test_the_agents_say_their_verdict_on_the_issue(client, fake_jira, monk
     assert [(method, path) for method, path, _ in sent] == [
         ("POST", "/rest/api/3/issue/AMS-8/comment"), ("PUT", "/rest/api/3/issue/AMS-8")]
     text = jira.adf_text(sent[0][2]["body"])
-    assert text.startswith("AMS agents · More details needed\nPlease add these to the description or as a comment:")
+    assert text.startswith("AOC agents · More details needed\nPlease add these to the description or as a comment:")
     assert "What is not working" in text and "The agents check again on their own." in text
     labels = sent[1][2]["update"]["labels"]
     assert {"add": "ams-needs-info"} in labels and {"remove": "ams-p1"} in labels and {"remove": "ams-needs-info"} not in labels

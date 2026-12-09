@@ -81,7 +81,7 @@ async def test_each_turn_carries_team_notes_similar_closed_tickets_and_kb_articl
         ticket_summary = (await session.get(Ticket, "AMS-1209")).summary
         session.add_all([
             Comment(ticket_id="AMS-1209", author_email="ravi@contoso.com", body="Checked the batch log: trailer 412, file 411."),
-            Comment(ticket_id="AMS-1209", author_email="AMS agents", body="AMS agents · Priority decided: P3"),
+            Comment(ticket_id="AMS-1209", author_email="AOC agents", body="AOC agents · Priority decided: P3"),
             ResolvedCase(ticket_id="AMS-900", application="PayrollPro", summary=ticket_summary,
                          description="Same symptoms last month.",
                          notes="Cause: <PERSON_1> sent a short file. Fix: regenerated it.",

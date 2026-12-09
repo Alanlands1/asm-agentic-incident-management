@@ -295,7 +295,7 @@ function sentence(a: Activity): string | null {
             ? `Triage ran again on ${on} and kept P${a.priority}.`
             : `Triage ran again on ${on} and changed P${a.previous_priority} to P${a.priority}.`;
     case "summary_sent":
-      return a.actor && a.actor !== "AMS agents" ? `${a.actor} sent the agents' summary for ${on} to Jira.` : `The agents commented on ${on} in Jira.`;
+      return a.actor && a.actor !== "AOC agents" ? `${a.actor} sent the agents' summary for ${on} to Jira.` : `The agents commented on ${on} in Jira.`;
     case "command_answered":
       return `Answered an "ams" command in Jira on ${on}.`;
     case "sla_warning":

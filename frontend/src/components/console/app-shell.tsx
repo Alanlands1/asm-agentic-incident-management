@@ -56,7 +56,8 @@ export function AppShell({ children, className }: { children: React.ReactNode; c
             <Menu />
           </Button>
           <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-[10px] gloss-primary text-sm font-bold">A</span>
-          <span className="font-serif text-2xl font-semibold leading-none">AMS Console</span>
+          <span className="font-serif text-2xl font-semibold leading-none lg:hidden">AOC</span>
+          <span className="hidden font-serif text-2xl font-semibold leading-none lg:inline">AI-Powered Autonomous Operations Center (AOC)</span>
         </div>
         <div className="flex items-center gap-2">
           <ThemeToggle />

@@ -12,7 +12,7 @@ export function Header() {
               CL
             </span>
             <div className="flex flex-col leading-tight">
-              <span className="text-sm font-semibold tracking-tight text-[#222222]">AMS Incident Intelligence</span>
+              <span className="text-sm font-semibold tracking-tight text-[#222222]">AI-Powered Autonomous Operations Center (AOC)</span>
               <span className="text-[11px] text-[#5e605d]">Enterprise Agentic Console</span>
             </div>
           </Link>

@@ -10,7 +10,7 @@ from app.models.ticket import AgentRun, Feedback
 
 FROM_USE = "From use: "  # how a rating from use starts; one given by hand never does
 UP, PARTLY, DOWN = 5, 3, 1  # thumbs up, in between, thumbs down on the 1-5 scale the ratings use
-AUTO = "AMS agents (auto)"  # services/triage/run.AUTO_REVIEWER: the agents approving their own result is no feedback
+AUTO = "AOC agents (auto)"  # services/triage/run.AUTO_REVIEWER: the agents approving their own result is no feedback
 
 
 def from_use(db: Session, run: AgentRun | None, stars: int, reviewer: str, what: str) -> None:

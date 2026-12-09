@@ -40,7 +40,7 @@ with Session(engine) as db:
     db.add(triage)
     db.flush()
     db.add(Review(ticket_id=TICKET, agent_run_id=triage.id, agent="triage", action="accepted", final_priority=3,
-                  reviewer="AMS agents (auto)", note="Approved without review: Triage did not lower the priority"))
+                  reviewer="AOC agents (auto)", note="Approved without review: Triage did not lower the priority"))
     db.add(AgentRun(ticket_id=TICKET, agent="resolution", verdict="resolved",
                     output={"root_cause": "The payslip job read a stale template.", "confidence": "high",
                             "steps": ["Re-run the payslip job with the current template.", "Open three payslips to check."],

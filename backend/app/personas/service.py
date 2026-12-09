@@ -37,7 +37,7 @@ FIX = "resolution"
 RECENT = 90  # days of resolved tickets that count as knowing an application
 ROOM = 3  # open tickets an engineer who knows the application may hold above the least loaded one and still get it
 ASSIGNMENT = "assignment"  # an agent_runs row per assignment: who gave the ticket to whom
-AUTO = "AMS agents (auto)"  # services/triage/run.AUTO_REVIEWER
+AUTO = "AOC agents (auto)"  # services/triage/run.AUTO_REVIEWER
 KB_ID = re.compile(r"KB-[A-Z]+-\d+")
 
 
@@ -358,7 +358,8 @@ def activity(db: Session, person: str | None = None, since: datetime | None = No
         events.append((run.created_at, "assigned", run.ticket_id, who))
 
     bots = {SLA_BOT: "sla_warning", COMMAND_BOT: "command_answered"}
-    said = or_(Comment.body.startswith(SAID), Comment.body.startswith(EARLIER[0]))  # the agents' answers, now and before
+    # the agents' answers, now and before
+    said = or_(Comment.body.startswith(SAID), *(Comment.body.startswith(e) for e in EARLIER[:2]))
     for c in recent(Comment, Comment.created_at, or_(Comment.author_email.in_(bots), said)):
         events.append((c.created_at, bots.get(c.author_email, "summary_sent"), c.ticket_id,
                        {} if c.author_email in bots else {"actor": c.author_email}))

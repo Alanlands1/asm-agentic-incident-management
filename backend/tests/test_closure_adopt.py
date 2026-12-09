@@ -34,7 +34,7 @@ def test_the_ask_on_jira_lists_what_is_missing_and_the_draft():
                              "draft_notes": "Cause: X. [engineer to add: check]"})
     text = jira._closure_text(_ticket("fixed", [check]))
     assert text.splitlines() == [
-        "AMS agents · Close notes need work",
+        "AOC agents · Close notes need work",
         "- How did you confirm it is fixed?",
         "Suggested close notes, from what is already on this issue (fill in anything in brackets):",
         "Cause: X. [engineer to add: check]",

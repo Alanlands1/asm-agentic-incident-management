@@ -1,4 +1,4 @@
-# AMS Console: speaker script
+# AOC: speaker script
 
 Nine slides in about 10 minutes, then the live demo in 9 minutes, with almost a minute spare. **20 minutes in total.**
 
@@ -31,7 +31,7 @@ Nine slides in about 10 minutes, then the live demo in 9 minutes, with almost a 
 
 [do not look at the slide yet]
 
-We asked one of our AMS support engineers a simple question.
+We asked one of our support engineers a simple question.
 
 Where does your time actually go on an incident?
 
@@ -81,7 +81,7 @@ Has someone solved this before?
 
 [click: the pop-up closes, and a green band appears under each page. Point to it.]
 
-That is what the AMS Console is for.
+That is what the AOC is for.
 
 The spelling mistake drops to P5. The failed payment goes up to P2, and its SLA clock starts.
 

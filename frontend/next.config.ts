@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
-  allowedDevOrigins: ["localhost:3000", "127.0.0.1:3000", "10.0.0.140", "10.0.0.140:3000"],
+  allowedDevOrigins: ["localhost:3000", "127.0.0.1:3000", "10.0.0.140", "10.0.0.140:3000", "10.73.93.227", "10.73.93.227:3000"],
   async rewrites() {
     return [
       {

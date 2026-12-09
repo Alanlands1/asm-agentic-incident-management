@@ -18,7 +18,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    PROJECT_NAME: str = "AMS Agentic Incident Management"
+    PROJECT_NAME: str = "AI-Powered Autonomous Operations Center (AOC)"
     ENVIRONMENT: str = "production"
     DEBUG: bool = False
     API_V1_STR: str = "/api/v1"

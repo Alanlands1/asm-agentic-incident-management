@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMS Console: AI in action</title>
+<title>AI-Powered Autonomous Operations Center (AOC): AI in action</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
@@ -55,8 +55,8 @@
   .cover .mid { margin: auto 0; display: flex; flex-direction: column; gap: 20px; position: relative; }
   .kicker { display: flex; align-items: center; gap: 14px; }
   .kicker::before { content: ""; width: 44px; height: 2px; background: var(--red); }
-  h1 { font-family: var(--serif); font-weight: 600; font-size: 100px; line-height: 0.98; letter-spacing: -0.025em; }
-  h1 span { display: block; color: var(--red); font-size: 58px; line-height: 1.15; letter-spacing: -0.015em; margin-top: 6px; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: 66px; line-height: 1.04; letter-spacing: -0.025em; }
+  h1 span { display: block; color: var(--red); font-size: 27px; line-height: 1.3; letter-spacing: -0.01em; margin-top: 14px; max-width: 900px; }
   .cover .lede { font-size: 18px; line-height: 1.55; max-width: 760px; }
   .pills { display: flex; flex-wrap: wrap; gap: 10px; }
   .pill { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 10px 16px; display: flex; align-items: center; gap: 9px; }
@@ -417,11 +417,11 @@
   <!-- 1 cover -->
   <section class="slide cover on" data-steps="1">
     <div class="frame">
-      <div class="ghost">AMS</div>
-      <div class="brand"><i></i>AMS Console</div>
+      <div class="ghost">AOC</div>
+      <div class="brand"><i></i>AOC</div>
       <div class="mid">
-        <p class="mono kicker">Application Management Services</p>
-        <h1>AMS Console<span>Agentic incident management</span></h1>
+        <p class="mono kicker">Autonomous Operations Center</p>
+        <h1>AI-Powered Autonomous Operations Center (AOC)<span>Agentic command center for intelligent triage, guided resolution, operational visibility and governed automation.</span></h1>
         <p class="lede">Every ticket reaches the engineer checked, prioritised and with a suggested fix and its sources. The engineer still decides.</p>
         <div class="pills"><span class="pill">5 agents</span><span class="pill">3 intake channels</span><span class="pill">Built in house</span></div>
       </div>
@@ -431,7 +431,7 @@
 
   <!-- 2 two tickets -->
   <section class="slide" data-steps="3">
-    <div class="head"><div class="brand"><i></i>AMS Console</div>
+    <div class="head"><div class="brand"><i></i>AOC</div>
       <div><h2>Two tickets, the same morning</h2><p class="mono">Two different sources · The priority is the requester’s guess</p></div></div>
     <div class="tickets">
       <div class="tcol"><div class="card from"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span><div><b>Jira</b><span class="mono">Raised as a ticket</span></div></div><svg class="down" viewBox="0 0 24 52" aria-hidden="true"><path class="dash" d="M12 2v38"/><circle class="pkt" cx="12" cy="3" r="4.500"><animate attributeName="cy" values="3;38" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.75;1" dur="1.2s" repeatCount="indefinite"/></circle><path class="tip" d="M12 51 5 39h14z"/></svg>
@@ -451,7 +451,7 @@
 
   <!-- 3 challenge -->
   <section class="slide" data-steps="6">
-    <div class="head"><div class="brand"><i></i>AMS Console</div>
+    <div class="head"><div class="brand"><i></i>AOC</div>
       <div><h2>Six gaps slow every incident</h2><p class="mono">The problems the console was built to fix</p></div></div>
     <div class="gaps">
       <div class="card challenge" data-open="0"><div class="prob"><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M10.4 11.2a1.8 1.8 0 1 1 2.7 1.6c-.6.4-1.1.8-1.1 1.6M12 17.4v.1"/></svg></span><span class="tagbox">01</span></div><h3>Incomplete tickets</h3><p>Tickets arrive with details missing, so work waits.</p></div><div class="ans"><div class="row"><span class="mono">With the console</span><span class="then">Data Quality</span></div><p>Checks each ticket against the team’s rules and drafts the email asking for what is missing.</p></div></div>
@@ -465,17 +465,17 @@
 
   <!-- 4 knowledge -->
   <section class="slide" data-steps="2">
-    <div class="head"><div class="brand"><i></i>AMS Console</div>
+    <div class="head"><div class="brand"><i></i>AOC</div>
       <div><h2>The knowledge exists. Finding it takes too long.</h2><p class="mono">The console does the joining</p></div></div>
     <div class="card panel morph" data-open="1">
       <h3 class="swap"><span class="b4">Before the console (current process)</span><span class="aft" style="color:var(--red)">With the console</span></h3>
-      <svg viewBox="0 0 1100 450" role="img" aria-label="Before: tickets from Jira, ServiceNow and the mailbox land on the engineer, who makes round trips by hand to runbooks, past tickets and people. With the console: the engineer's place in the middle is taken by the AMS Console, which reads runbooks, past tickets and knowledge articles and hands the engineer a fix with its sources to confirm. Confirmed fixes are saved back as knowledge articles" font-family="Manrope, Segoe UI, sans-serif">
+      <svg viewBox="0 0 1100 450" role="img" aria-label="Before: tickets from Jira, ServiceNow and the mailbox land on the engineer, who makes round trips by hand to runbooks, past tickets and people. With the console: the engineer's place in the middle is taken by the AOC, which reads runbooks, past tickets and knowledge articles and hands the engineer a fix with its sources to confirm. Confirmed fixes are saved back as knowledge articles" font-family="Manrope, Segoe UI, sans-serif">
           <g font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.5" text-anchor="middle" fill="#8a8279">
             <text x="550" y="14">TICKETS ARRIVE FROM</text><text x="550" y="436">KNOWLEDGE LIVES IN</text>
           </g>
           <g class="b4"><path class="draw" style="--d:0.45s" pathLength="1" d="M330 70C330 118.35 520 118.35 520 159.7" fill="none" stroke="#b9b2a7" stroke-width="2.5"/><path class="fade" style="--d:0.95s" d="M0 0-11-5-11 5z" transform="translate(520 166.7) rotate(90)" fill="#b9b2a7"/><path class="draw" style="--d:0.53s" pathLength="1" d="M550 70C550 114.0 550 114.0 550 151.0" fill="none" stroke="#b9b2a7" stroke-width="2.5"/><path class="fade" style="--d:1.03s" d="M0 0-11-5-11 5z" transform="translate(550 158.0) rotate(90)" fill="#b9b2a7"/><path class="draw" style="--d:0.61s" pathLength="1" d="M770 70C770 118.35 580 118.35 580 159.7" fill="none" stroke="#b9b2a7" stroke-width="2.5"/><path class="fade" style="--d:1.11s" d="M0 0-11-5-11 5z" transform="translate(580 166.7) rotate(90)" fill="#b9b2a7"/><g class="fade" style="--d:1.45s"><path class="march" d="M520 274.3C520 314.65 330 314.65 330 355" fill="none" stroke="#17130f" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M0 0-11-5-11 5z" transform="translate(520 267.3) rotate(-90)" fill="#17130f"/><path d="M0 0-11-5-11 5z" transform="translate(330 362) rotate(90)" fill="#17130f"/></g><g class="fade" style="--d:1.55s"><path class="march" d="M550 283.0C550 319.0 550 319.0 550 355" fill="none" stroke="#17130f" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M0 0-11-5-11 5z" transform="translate(550 276.0) rotate(-90)" fill="#17130f"/><path d="M0 0-11-5-11 5z" transform="translate(550 362) rotate(90)" fill="#17130f"/></g><g class="fade" style="--d:1.65s"><path class="march" d="M580 274.3C580 314.65 770 314.65 770 355" fill="none" stroke="#17130f" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M0 0-11-5-11 5z" transform="translate(580 267.3) rotate(-90)" fill="#17130f"/><path d="M0 0-11-5-11 5z" transform="translate(770 362) rotate(90)" fill="#17130f"/></g></g>
           <g class="aft"><path class="draw" style="--d:0.35s" pathLength="1" d="M330 70C330 125.5 470 125.5 470 174" fill="none" stroke="#b9b2a7" stroke-width="2.5"/><path class="fade" style="--d:0.85s" d="M0 0-11-5-11 5z" transform="translate(470 181) rotate(90)" fill="#b9b2a7"/><path class="draw" style="--d:0.43s" pathLength="1" d="M550 70C550 125.5 550 125.5 550 174" fill="none" stroke="#b9b2a7" stroke-width="2.5"/><path class="fade" style="--d:0.93s" d="M0 0-11-5-11 5z" transform="translate(550 181) rotate(90)" fill="#b9b2a7"/><path class="draw" style="--d:0.51s" pathLength="1" d="M770 70C770 125.5 630 125.5 630 174" fill="none" stroke="#b9b2a7" stroke-width="2.5"/><path class="fade" style="--d:1.01s" d="M0 0-11-5-11 5z" transform="translate(630 181) rotate(90)" fill="#b9b2a7"/><path class="draw" style="--d:0.75s" pathLength="1" d="M330 364C330 308.5 470 308.5 470 260" fill="none" stroke="#c20f2f" stroke-width="2.5"/><path class="fade" style="--d:1.25s" d="M0 0-11-5-11 5z" transform="translate(470 253) rotate(-90)" fill="#c20f2f"/><path class="draw" style="--d:0.85s" pathLength="1" d="M550 364C550 308.5 550 308.5 550 260" fill="none" stroke="#c20f2f" stroke-width="2.5"/><path class="fade" style="--d:1.35s" d="M0 0-11-5-11 5z" transform="translate(550 253) rotate(-90)" fill="#c20f2f"/><path class="draw" style="--d:0.95s" pathLength="1" d="M740 364C740 308.5 630 308.5 630 260" fill="none" stroke="#c20f2f" stroke-width="2.5"/><path class="fade" style="--d:1.45s" d="M0 0-11-5-11 5z" transform="translate(630 253) rotate(-90)" fill="#c20f2f"/><path class="draw" style="--d:1.40s" pathLength="1" d="M704 217H842" fill="none" stroke="#c20f2f" stroke-width="3"/><path class="fade" style="--d:1.80s" d="M0 0-11-5-11 5z" transform="translate(852 217) rotate(0)" fill="#c20f2f"/><text class="fade" style="--d:1.50s" x="778" y="205" text-anchor="middle" font-size="12.5" font-weight="600" fill="#17130f">Fix with its sources</text><g class="fade" style="--d:2.10s"><path class="march" d="M910 277C910 335 815 310 815 357" fill="none" stroke="#17130f" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M0 0-11-5-11 5z" transform="translate(815 364) rotate(90)" fill="#17130f"/><text x="925" y="322" font-size="12.5" font-weight="600" fill="#17130f">Confirmed fixes saved</text></g></g>
-          <g class="pop" style="--d:.95s" text-anchor="middle"><rect class="core"/><g class="b4"><text x="550" y="214" font-size="15" font-weight="700" fill="#17130f">Engineer</text><text x="550" y="233" font-size="12.5" font-weight="500" fill="#8a8279">by hand</text></g><g class="aft late"><text x="550" y="213" font-size="17" font-weight="700" fill="#fff">AMS Console</text><text x="550" y="234" font-size="13" font-weight="500" fill="#fff">five agents join it up</text></g></g>
+          <g class="pop" style="--d:.95s" text-anchor="middle"><rect class="core"/><g class="b4"><text x="550" y="214" font-size="15" font-weight="700" fill="#17130f">Engineer</text><text x="550" y="233" font-size="12.5" font-weight="500" fill="#8a8279">by hand</text></g><g class="aft late"><text x="550" y="213" font-size="17" font-weight="700" fill="#fff">AOC</text><text x="550" y="234" font-size="13" font-weight="500" fill="#fff">five agents join it up</text></g></g>
           <g class="eng" text-anchor="middle"><circle cx="910" cy="217" r="56" fill="#17130f"/><text x="910" y="214" font-size="15" font-weight="700" fill="#fff">Engineer</text><text x="910" y="233" font-size="12.5" font-weight="500" fill="#d9b45a">confirms</text></g>
           <g text-anchor="middle" font-size="15" font-weight="600" fill="#17130f"><g class="pop" style="--d:0.10s"><rect x="240" y="24" width="180" height="44" rx="9" fill="#f3efe8" stroke="#e6e1d9"/><text x="330" y="51">Jira</text></g><g class="pop" style="--d:0.18s"><rect x="460" y="24" width="180" height="44" rx="9" fill="#f3efe8" stroke="#e6e1d9"/><text x="550" y="51">ServiceNow</text></g><g class="pop" style="--d:0.26s"><rect x="680" y="24" width="180" height="44" rx="9" fill="#f3efe8" stroke="#e6e1d9"/><text x="770" y="51">Mailbox</text></g><g class="pop" style="--d:1.20s"><rect x="240" y="366" width="180" height="44" rx="9" fill="#f3efe8" stroke="#e6e1d9"/><text x="330" y="393">Runbooks</text></g><g class="pop" style="--d:1.28s"><rect x="460" y="366" width="180" height="44" rx="9" fill="#f3efe8" stroke="#e6e1d9"/><text x="550" y="393">Past tickets</text></g><g class="pop" style="--d:1.36s"><rect x="680" y="366" width="180" height="44" rx="9" fill="#f3efe8" stroke="#e6e1d9"/><text class="b4" x="770" y="393">People</text><text class="aft late" x="770" y="393">Knowledge articles</text></g></g>
       </svg>
@@ -485,7 +485,7 @@
 
   <!-- 5 agents -->
   <section class="slide" data-steps="6">
-    <div class="head"><div class="brand"><i></i>AMS Console</div>
+    <div class="head"><div class="brand"><i></i>AOC</div>
       <div><h2>Five agents, each with one job</h2><p class="mono">What each one reads and what it produces</p></div></div>
     <div class="five">
       <div class="card agentcard" data-open="0"><div class="top"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8z"/><path d="M8 5.5H5V21h14V5.5h-3"/><path d="m9 14 2 2 4-4"/></svg></span><span class="tagbox">A1</span></div><h3>Data Quality</h3><p class="key">Checks the ticket before any work starts</p><div class="io"><div><span class="mono">Reads</span><p>The new ticket and the team’s rules</p></div><div class="out"><span class="mono">Produces</span><p>A flag with the reason, and a drafted email asking for what is missing</p></div></div></div>
@@ -504,7 +504,7 @@
 
   <!-- 6 pipeline -->
   <section class="slide" data-steps="9" id="pipeline">
-    <div class="head"><div class="brand"><i></i>AMS Console</div>
+    <div class="head"><div class="brand"><i></i>AOC</div>
       <div><h2>One ticket, five connected agents</h2><p class="mono">Each agent hands its result to the next</p></div>
       <div class="right"><div><p class="mono red" id="capno"></p><p id="cap"></p></div><div class="steps" id="psteps"></div></div></div>
     <div class="sources">
@@ -551,7 +551,7 @@
 
   <!-- 7 capabilities -->
   <section class="slide" data-steps="3">
-    <div class="head"><div class="brand"><i></i>AMS Console</div>
+    <div class="head"><div class="brand"><i></i>AOC</div>
       <div><h2>Twelve capabilities working together</h2><p class="mono"><i class="key2" style="background:var(--red)"></i>AI: 5 &nbsp;·&nbsp; <i class="key2" style="background:var(--ink)"></i>Not AI: 7 &nbsp;·&nbsp; Built on industry-standard tools</p></div></div>
     <div class="capgrid">
       <div class="capcol reveal" data-open="0"><p class="mono">Accurate answers</p><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.500M20 13a8 8 0 0 1-14 4.500"/><path d="M18.500 2.500v4h-4M5.500 21.500v-4h4"/></svg><b>Agentic search</b></div><p>The agent decides what to search, reads the results and searches again, up to five times.</p><span class="tag">Search loop</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg><b>Hybrid search</b></div><p>Vector search (pgvector) plus full-text search, fused by reciprocal rank. One known issue per chunk.</p><span class="tag">Search + semantic fusion</span></div><div class="card cap"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4 4v4h4M12 8v4l3 2"/></svg><b>Similar closed tickets</b></div><p>Resolved cases are saved with names masked and offered to the next search.</p><span class="tag">Case memory</span></div><div class="card cap plain"><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h4v4c0 2-1 3.2-3 3.5M14 8h4v4c0 2-1 3.2-3 3.5"/></svg><b>Quote check</b></div><p>A model’s finding counts only when its exact quote is in the ticket.</p><span class="tag">Quality gate</span></div></div>
@@ -562,7 +562,7 @@
 
   <!-- 8 measured -->
   <section class="slide" data-steps="3">
-    <div class="head"><div class="brand"><i></i>AMS Console</div>
+    <div class="head"><div class="brand"><i></i>AOC</div>
       <div><h2>What we have measured, and what is still open</h2><p class="mono">AI quality score · Build health · Open items</p></div></div>
     <div class="measured">
       <div class="card measure reveal" data-open="0" style="border-top:3px solid var(--red)">
@@ -610,7 +610,7 @@
 
   <!-- 9 backlog -->
   <section class="slide" data-steps="4">
-    <div class="head"><div class="brand"><i></i>AMS Console</div>
+    <div class="head"><div class="brand"><i></i>AOC</div>
       <div><h2>Where it stands today, and what comes next</h2><p class="mono">10 of 18 capabilities working in the demo</p></div></div>
     <div class="progress">
       <div class="track"><i data-open="0" style="--w:55.6%;background:var(--green)"></i><i data-open="1" style="--w:22.2%;background:#e0b23c"></i></div>

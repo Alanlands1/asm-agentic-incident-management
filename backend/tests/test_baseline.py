@@ -187,7 +187,7 @@ class Site:
 
 async def test_reset_puts_jira_back(client, monkeypatch, tmp_path):
     site = Site({
-        "AMS-1": _issue("Backlog", "High", ["ams-p2"], "ann", [("1", "me", "AMS agents · Recommended priority: P2"),
+        "AMS-1": _issue("Backlog", "High", ["ams-p2"], "ann", [("1", "me", "AOC agents · Recommended priority: P2"),
                                                                ("2", "ann", "It has failed since 9.")]),
         "AMS-2": _issue("Done", "Low", [], None, []),
         "AMS-9": _issue("Backlog", "Medium", [], None, []),
@@ -208,7 +208,7 @@ async def test_reset_puts_jira_back(client, monkeypatch, tmp_path):
     saved = copy.deepcopy(site.issues)
 
     # since the baseline: the agents and a person worked on AMS-1, AMS-3 was created, and AMS-9 no longer answers
-    later = [("3", "me", "SLA warning · P2 due in 20 min"), ("4", "ann", "AMS agents · I typed this myself"),
+    later = [("3", "me", "SLA warning · P2 due in 20 min"), ("4", "ann", "AOC agents · I typed this myself"),
              ("5", "me", "I am looking at it.")]
     work = _issue("In Progress", "Highest", ["ams-p1", "urgent"], "bob", later)
     site.issues["AMS-1"] = {**work, "comments": site.issues["AMS-1"]["comments"] + work["comments"]}
